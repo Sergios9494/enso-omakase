@@ -105,13 +105,15 @@ section[id]{scroll-margin-top:5.5rem}
 .drawer a{font-family:var(--serif);font-size:clamp(1.9rem,8vw,2.6rem);color:var(--bone);padding:0.5rem 0;border-bottom:1px solid var(--line)}
 .drawer .btn{margin-top:1.4rem;align-self:flex-start}
 
-/* HERO */
-.hero{position:relative;min-height:100svh;display:flex;isolation:isolate}
+/* HERO — static by default; JS adds .is-film for the scroll-scrubbed arrival */
+.hero{position:relative;height:100svh;background:var(--char-3)}
+.hero-stage{position:relative;height:100svh;overflow:hidden;display:flex;isolation:isolate}
+.hero.is-film{height:360svh}
+.hero.is-film .hero-stage{position:sticky;top:0}
 .hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--char-3)}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;transform:scale(1.04);animation:heroIn 1.8s var(--ease) both}
-@keyframes heroIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1.04)}}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.92) 0%,oklch(0.09 0.006 45 / 0.55) 38%,oklch(0.09 0.006 45 / 0.18) 62%,oklch(0.09 0.006 45 / 0.5) 100%),linear-gradient(100deg,oklch(0.09 0.006 45 / 0.55),transparent 45%)}
-.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;padding:clamp(6.5rem,14vh,9rem) var(--gutter) clamp(2.6rem,6vh,4rem);width:100%}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.92) 0%,oklch(0.09 0.006 45 / 0.5) 34%,oklch(0.09 0.006 45 / 0.12) 60%,oklch(0.09 0.006 45 / 0.42) 100%)}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(6.5rem,14vh,9rem) var(--gutter) clamp(2.6rem,6vh,4rem);width:100%;will-change:opacity,transform}
 .hero-inner .meta{margin-bottom:1.4rem}
 .hero-inner h1{font-family:var(--serif);font-weight:500;font-size:var(--s-5);color:var(--bone);line-height:1.03;letter-spacing:-0.01em;max-width:16ch;text-wrap:balance}
 .hero-inner h1 em{font-style:italic;font-weight:400;display:block;color:var(--brass)}
@@ -119,11 +121,15 @@ section[id]{scroll-margin-top:5.5rem}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.6rem;margin:2.3rem 0 2.6rem}
 .hero-actions .tlink{color:oklch(0.94 0.006 80 / 0.85)}
 .hero-foot{padding-top:1.7rem;border-top:1px solid var(--line)}
-.scrollcue{position:absolute;left:var(--gutter);bottom:1.4rem;z-index:2;display:none;align-items:center;gap:.7rem;color:oklch(0.94 0.006 80 / 0.6);font-size:var(--s--1);letter-spacing:.14em;text-transform:uppercase}
+.scrollcue{position:absolute;left:var(--gutter);bottom:1.4rem;z-index:3;display:none;align-items:center;gap:.7rem;color:oklch(0.94 0.006 80 / 0.6);font-size:var(--s--1);letter-spacing:.14em;text-transform:uppercase;will-change:opacity}
 .scrollcue .ln{width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(min-width:700px){.scrollcue{display:flex}}
-@media(prefers-reduced-motion:reduce){.scrollcue .ln{animation:none}.hero-media img{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  .hero,.hero.is-film{height:100svh}
+  .hero.is-film .hero-stage{position:relative}
+  .scrollcue .ln{animation:none}
+}
 
 /* SECTION HEAD */
 .head{max-width:42rem}
@@ -290,25 +296,29 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 
 <main id="top">
 
-<section class="hero">
-  <div class="hero-media">
-    <img src="ai-img/hero.webp" alt="A chef's hands plating a single piece of nigiri at a dark hinoki wood counter, warm brass pendant lights overhead.">
-  </div>
-  <div class="hero-inner">
-    <p class="meta">West Hollywood · Ten Seats · One Counter</p>
-    <h1 class="serif">Eighteen courses.<em>One unhurried evening.</em></h1>
-    <p class="lede">A quiet counter shaped around a single idea: let the fish, the rice, and the silence between courses do the talking.</p>
-    <div class="hero-actions">
-      <a href="#reserve" class="btn btn--solid">Reserve Your Seat <span class="a">→</span></a>
-      <a href="#omakase" class="tlink">View the Omakase <span class="a">→</span></a>
+<section class="hero" id="hero">
+  <div class="hero-stage">
+    <div class="hero-media">
+      <video id="heroFilm" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"
+             data-src="ai-img/arrival.mp4" data-src-sm="ai-img/arrival-sm.mp4" hidden></video>
+      <img id="heroFallback" src="ai-img/doors-frame.webp" alt="The torch-lit wooden entrance doors of Ensō at night, warm light glowing through the slats.">
     </div>
-    <div class="hero-foot dotline">
-      <span>Tue – Sat, Two Seatings</span>
-      <span>8420 Melrose Place</span>
-      <span>$295 Per Guest</span>
+    <div class="hero-inner" id="heroCopy">
+      <p class="meta">West Hollywood · Ten Seats · One Counter</p>
+      <h1 class="serif">Eighteen courses.<em>One unhurried evening.</em></h1>
+      <p class="lede">A quiet counter shaped around a single idea: let the fish, the rice, and the silence between courses do the talking.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn btn--solid">Reserve Your Seat <span class="a">→</span></a>
+        <a href="#omakase" class="tlink">View the Omakase <span class="a">→</span></a>
+      </div>
+      <div class="hero-foot dotline">
+        <span>Tue – Sat, Two Seatings</span>
+        <span>8420 Melrose Place</span>
+        <span>$295 Per Guest</span>
+      </div>
     </div>
+    <div class="scrollcue" id="scrollCue"><span class="ln"></span> Scroll</div>
   </div>
-  <div class="scrollcue"><span class="ln"></span> Scroll</div>
 </section>
 
 <section class="story pad" id="story">
@@ -639,6 +649,101 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
   drawer.querySelectorAll('a').forEach(function(a){
     a.addEventListener('click', function(){ toggleDrawer(false); });
   });
+
+  // Scroll-scrubbed arrival film
+  (function(){
+    var hero = document.getElementById('hero');
+    var film = document.getElementById('heroFilm');
+    var fallback = document.getElementById('heroFallback');
+    var copy = document.getElementById('heroCopy');
+    var cue = document.getElementById('scrollCue');
+    if(!hero || !film) return;
+
+    if(reduce) return; // static poster hero is already the default
+
+    var enabled = false;
+    var enableFilm = function(){
+      // Don't swap a taller hero in underneath someone who has already scrolled past it.
+      if(enabled || window.scrollY > 40) return;
+      enabled = true;
+      film.hidden = false;
+      if(fallback) fallback.hidden = true;
+      hero.classList.add('is-film');
+      onScroll();
+    };
+
+    var duration = 0;
+    var target = 0;
+    var current = 0;
+    var ticking = false;
+
+    // Metadata may already be there by the time this runs, so never rely on the event alone.
+    var syncDuration = function(){
+      if(!duration && film.duration && isFinite(film.duration)){
+        duration = film.duration;
+      }
+      return duration;
+    };
+
+    var progress = function(){
+      var scrollable = hero.offsetHeight - window.innerHeight;
+      if(scrollable <= 0) return 0;
+      var passed = -hero.getBoundingClientRect().top;
+      return Math.min(1, Math.max(0, passed / scrollable));
+    };
+
+    // Copy holds through the approach, then clears for the reveal.
+    var fadeCopy = function(p){
+      var out = Math.min(1, Math.max(0, (p - 0.62) / 0.26));
+      if(copy){
+        copy.style.opacity = String(1 - out);
+        copy.style.transform = 'translateY(' + (out * -28) + 'px)';
+      }
+      if(cue){
+        cue.style.opacity = String(1 - Math.min(1, Math.max(0, p / 0.12)));
+      }
+    };
+
+    var render = function(){
+      // Ease toward the scroll target so seeking stays smooth, not steppy.
+      current += (target - current) * 0.16;
+      if(Math.abs(target - current) < 0.0006) current = target;
+      if(syncDuration() && film.readyState >= 1){
+        var t = current * (duration - 0.06);
+        if(Math.abs(film.currentTime - t) > 0.012){
+          try { film.currentTime = t; } catch(e){}
+        }
+      }
+      if(Math.abs(target - current) > 0.0006){
+        requestAnimationFrame(render);
+      } else {
+        ticking = false;
+      }
+    };
+
+    var onScroll = function(){
+      if(!enabled) return;
+      target = progress();
+      fadeCopy(target);
+      if(!ticking){ ticking = true; requestAnimationFrame(render); }
+    };
+
+    ['loadedmetadata','durationchange','canplay','loadeddata'].forEach(function(ev){
+      film.addEventListener(ev, function(){
+        if(syncDuration()) enableFilm();
+        onScroll();
+      });
+    });
+
+    document.addEventListener('scroll', onScroll, { passive:true });
+    window.addEventListener('resize', onScroll);
+
+    // Load the encode that suits the viewport, then upgrade once it can actually seek.
+    var small = window.matchMedia('(max-width: 760px)').matches;
+    film.src = (small && film.dataset.srcSm) ? film.dataset.srcSm : film.dataset.src;
+    film.load();
+    if(syncDuration()) enableFilm();
+  })();
 
   // Scroll reveal
   var revealEls = document.querySelectorAll('.reveal');
