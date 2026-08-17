@@ -85,18 +85,21 @@ section[id]{scroll-margin-top:5.5rem}
 
 /* NAV */
 .nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:clamp(1rem,2.2vw,1.5rem) var(--gutter);transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease),backdrop-filter .5s var(--ease)}
-.nav .brand{display:flex;align-items:center;gap:0.7rem;font-family:var(--serif);font-weight:600;font-size:1.2rem;letter-spacing:0.3em;color:var(--bone);text-transform:uppercase}
-.nav .brand .mark{width:26px;height:26px;flex:none}
-.nav .brand small{display:block;font-family:var(--sans);font-size:0.56rem;letter-spacing:0.32em;font-weight:500;color:var(--ink-faint);margin-top:3px;text-transform:uppercase}
-.nav.scrolled{background:oklch(0.115 0.007 45 / 0.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding-block:clamp(0.7rem,1.3vw,0.95rem)}
+/* Always-on scrim: the bar sits over video, so it can never rely on the frame behind it. */
+.nav::before{content:"";position:absolute;inset:0 0 auto 0;height:220%;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,oklch(0.09 0.006 45 / 0.92),oklch(0.09 0.006 45 / 0.55) 45%,transparent);transition:opacity .5s var(--ease)}
+.nav.scrolled::before{opacity:0}
+.nav .brand{display:flex;align-items:center;gap:0.7rem;font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:0.3em;color:var(--bone);text-transform:uppercase;text-shadow:0 1px 14px oklch(0.09 0.006 45 / 0.6)}
+.nav .brand .mark{width:28px;height:28px;flex:none}
+.nav .brand small{display:block;font-family:var(--sans);font-size:0.58rem;letter-spacing:0.32em;font-weight:600;color:oklch(0.94 0.006 80 / 0.72);margin-top:3px;text-transform:uppercase}
+.nav.scrolled{background:oklch(0.105 0.007 45 / 0.94);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line-2);padding-block:clamp(0.7rem,1.3vw,0.95rem)}
 .nav-links{display:none;gap:clamp(1.3rem,2.4vw,2.2rem);align-items:center}
-.nav-links a{font-size:var(--s--1);letter-spacing:0.13em;text-transform:uppercase;font-weight:500;color:oklch(0.94 0.006 80 / 0.78);transition:color .3s;position:relative;padding-block:.25rem}
+.nav-links a{font-size:clamp(0.82rem,0.79rem + 0.16vw,0.9rem);letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:oklch(0.96 0.006 80 / 0.95);transition:color .3s;position:relative;padding-block:.25rem;text-shadow:0 1px 12px oklch(0.09 0.006 45 / 0.55)}
 .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav-links a:hover{color:var(--bone)}
 .nav-links a:hover::after{transform:scaleX(1)}
 .nav .btn{display:none}
 .burger{display:inline-flex;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
-.burger span{width:22px;height:1.5px;background:var(--bone);transition:transform .4s var(--ease),opacity .3s}
+.burger span{width:24px;height:2px;background:var(--bone);box-shadow:0 1px 8px oklch(0.09 0.006 45 / 0.6);transition:transform .4s var(--ease),opacity .3s}
 .nav-open .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .nav-open .burger span:nth-child(2){opacity:0}
 .nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
@@ -273,23 +276,22 @@ body.modal-open{overflow:hidden}
 .reserve-confirm .tlink{margin-top:1.6rem}
 [hidden]{display:none !important}
 
-/* VISIT */
-.visit{background:var(--char-2)}
-.visit-grid{display:grid;gap:clamp(2.5rem,6vw,5rem);align-items:center}
-.visit-copy .jp-line{font-family:var(--jp);font-size:var(--s-1);color:var(--brass);margin-bottom:.5rem}
-.visit-copy h2{font-size:var(--s-3);color:var(--bone);margin-bottom:1.4rem}
-.visit-list{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem}
-.visit-list dt{font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:.35rem}
-.visit-list dd{color:var(--ink-soft);font-size:var(--s-1)}
-.visit-media{position:relative}
-.visit-photo{position:relative;overflow:hidden;border-radius:2px}
-.visit-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
-.visit-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.55),transparent 45%)}
-.mapline{position:absolute;left:1.2rem;bottom:1.2rem;right:1.2rem;background:oklch(0.09 0.006 45 / 0.72);backdrop-filter:blur(6px);border:1px solid var(--line-2);border-radius:1px;padding:1rem 1.2rem;display:flex;align-items:center;gap:.9rem}
-.mapline svg{flex:none;width:34px;height:34px}
-.mapline p{font-size:var(--s--1);color:var(--ink-soft);line-height:1.5}
-.mapline strong{display:block;color:var(--bone);font-weight:600;letter-spacing:.02em}
-@media(min-width:860px){.visit-grid{grid-template-columns:1fr 0.95fr}}
+/* VISIT — compact */
+.visit{background:var(--char-2);padding-block:clamp(3rem,6vw,4.75rem)}
+.visit-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:clamp(1.6rem,3vw,2.2rem)}
+.visit-head .jp-line{font-family:var(--jp);font-size:var(--s-1);color:var(--brass)}
+.visit-head h2{font-size:var(--s-2);color:var(--bone)}
+.visit-grid{display:grid;gap:clamp(1.8rem,4vw,3rem);align-items:start}
+.visit-list{display:grid;grid-template-columns:1fr;gap:1.1rem 2rem;margin:0}
+.visit-list dt{font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:.2rem}
+.visit-list dd{color:var(--ink-soft);font-size:var(--s-0);line-height:1.5}
+.visit-foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:clamp(1.6rem,3vw,2.2rem);padding-top:1.3rem;border-top:1px solid var(--line)}
+.visit-map{border:1px solid var(--line-2);border-radius:2px;background:var(--char-3);overflow:hidden}
+.visit-map svg{display:block;width:100%;height:auto}
+.visit-map figcaption{padding:.85rem 1rem;border-top:1px solid var(--line);font-size:var(--s--1);color:var(--ink-faint);line-height:1.5}
+.visit-map figcaption strong{display:block;color:var(--bone);font-weight:600;letter-spacing:.02em;margin-bottom:.15rem}
+@media(min-width:560px){.visit-list{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.visit-grid{grid-template-columns:1.15fr 0.85fr}}
 
 /* FOOTER */
 footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-top:1px solid var(--line)}
@@ -605,43 +607,77 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
   </div>
 </section>
 
-<section class="visit pad" id="visit">
-  <div class="wrap visit-grid">
-    <div class="visit-copy reveal">
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="visit-head reveal">
       <p class="jp-line jp">場所</p>
       <h2 class="serif">Visit</h2>
-      <dl class="visit-list">
+    </div>
+    <div class="visit-grid">
+      <dl class="visit-list reveal">
         <div>
           <dt>Address</dt>
           <dd>8420 Melrose Place<br>West Hollywood, CA 90069</dd>
         </div>
         <div>
           <dt>Hours</dt>
-          <dd>Tuesday – Saturday<br>Seatings at 6:00 PM &amp; 8:30 PM<br>Closed Sunday &amp; Monday</dd>
+          <dd>Tuesday – Saturday<br>Seatings 6:00 &amp; 8:30 PM</dd>
         </div>
         <div>
           <dt>Dress</dt>
-          <dd>Smart, understated. No athletic wear.</dd>
+          <dd>Smart, understated.</dd>
         </div>
         <div>
           <dt>Parking</dt>
-          <dd>Complimentary valet at the entrance.</dd>
+          <dd>Complimentary valet.</dd>
         </div>
         <div>
           <dt>Contact</dt>
-          <dd><a href="tel:+13105550142" class="tlink" style="display:inline">(310) 555-0142</a><br><a href="mailto:reservations@enso-la.com" class="tlink" style="display:inline;margin-top:.4rem">reservations@enso-la.com</a></dd>
+          <dd><a href="tel:+13105550142" class="tlink" style="display:inline">(310) 555-0142</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:reservations@enso-la.com" class="tlink" style="display:inline">reservations@enso-la.com</a></dd>
         </div>
       </dl>
-      <a href="#reserve" class="btn btn--outline">Reserve a Seat <span class="a">→</span></a>
+
+      <figure class="visit-map reveal reveal-1">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Map showing Ensō on Melrose Place between Sweetzer Avenue and Harper Avenue, one block north of Melrose Avenue.">
+          <rect width="400" height="260" fill="oklch(0.115 0.007 45)"/>
+          <g stroke="oklch(0.94 0.006 80 / 0.09)" stroke-width="1">
+            <path d="M0 40 H400 M0 210 H400 M90 0 V260 M310 0 V260"/>
+          </g>
+          <!-- streets -->
+          <g stroke="oklch(0.94 0.006 80 / 0.22)" stroke-width="9" stroke-linecap="square">
+            <path d="M0 205 H400"/>
+            <path d="M95 0 V260"/>
+            <path d="M305 0 V260"/>
+          </g>
+          <path d="M0 120 H400" stroke="oklch(0.79 0.09 80 / 0.5)" stroke-width="11" stroke-linecap="square"/>
+          <!-- marker -->
+          <circle cx="200" cy="120" r="21" fill="none" stroke="oklch(0.79 0.09 80 / 0.35)" stroke-width="1.5"/>
+          <circle cx="200" cy="120" r="7" fill="oklch(0.79 0.09 80)"/>
+          <!-- labels -->
+          <g font-family="Inter, system-ui, sans-serif" font-size="11" letter-spacing="1.6" fill="oklch(0.94 0.006 80 / 0.62)">
+            <text x="12" y="112" >MELROSE PL</text>
+            <text x="12" y="197">MELROSE AVE</text>
+            <text x="103" y="30" >SWEETZER</text>
+            <text x="313" y="30">HARPER</text>
+          </g>
+          <text x="200" y="152" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="19" letter-spacing="4" fill="oklch(0.97 0.006 85)">ENSŌ</text>
+          <g stroke="oklch(0.94 0.006 80 / 0.5)" fill="oklch(0.94 0.006 80 / 0.5)">
+            <path d="M370 232 V212" stroke-width="1.2"/>
+            <path d="M370 208 l4 8 h-8 z"/>
+            <text x="366" y="248" font-family="Inter, system-ui, sans-serif" font-size="10" stroke="none">N</text>
+          </g>
+        </svg>
+        <figcaption><strong>Melrose Place</strong>Between Sweetzer &amp; Harper — look for the brass sconce, not a sign.</figcaption>
+      </figure>
     </div>
-    <div class="visit-media reveal reveal-1">
-      <div class="visit-photo">
-        <img src="ai-img/entrance.webp" alt="The unmarked charcoal entrance of Ensō at dusk, lit by a single brass wall sconce.">
-      </div>
-      <div class="mapline">
-        <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#c9a35f" stroke-width="1.4" opacity="0.8"><path d="M2 20 H58 M2 40 H58 M20 2 V58 M40 2 V58"/></g><circle cx="30" cy="30" r="6" fill="#c9a35f"/><circle cx="30" cy="30" r="10" fill="none" stroke="#c9a35f" stroke-width="1.4" opacity="0.5"/></svg>
-        <p><strong>Melrose Place</strong>Between Sweetzer &amp; Harper — look for the brass sconce, not a sign.</p>
-      </div>
+
+    <div class="visit-foot reveal reveal-2">
+      <a href="#reserve" class="btn btn--outline">Reserve a Seat <span class="a">→</span></a>
+      <p class="dotline"><span>Closed Sunday &amp; Monday</span><span>No athletic wear</span></p>
     </div>
   </div>
 </section>
