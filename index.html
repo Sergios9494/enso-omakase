@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensō — Omakase Counter, West Hollywood</title>
+<meta name="description" content="Ensō is an intimate ten-seat omakase counter in West Hollywood. An eighteen-course chef's tasting, two seatings nightly, Tuesday through Saturday. Reserve your seat.">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161310'/%3E%3Cpath d='M50 14 C69 14 85 30 85 50 C85 68 71 84 52 85 C34 86 18 74 15 56 C13 45 16 35 23 27' fill='none' stroke='%23c9a35f' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:oklch(0.155 0.008 50);
+  --char-2:oklch(0.198 0.010 52);
+  --char-3:oklch(0.115 0.007 45);
+  --ink:oklch(0.94 0.006 80);
+  --ink-soft:oklch(0.72 0.012 75);
+  --ink-faint:oklch(0.94 0.006 80 / 0.55);
+  --brass:oklch(0.79 0.09 80);
+  --brass-2:oklch(0.70 0.10 72);
+  --ember:oklch(0.47 0.14 28);
+  --bone:oklch(0.97 0.006 85);
+  --line:oklch(0.94 0.006 80 / 0.1);
+  --line-2:oklch(0.94 0.006 80 / 0.17);
+  --serif:"Cormorant",Georgia,serif;
+  --jp:"Noto Serif JP",serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --s--1:clamp(0.78rem,0.75rem + 0.16vw,0.85rem);
+  --s-0:clamp(1rem,0.96rem + 0.15vw,1.05rem);
+  --s-1:clamp(1.15rem,1.06rem + 0.4vw,1.32rem);
+  --s-2:clamp(1.5rem,1.3rem + 0.9vw,2rem);
+  --s-3:clamp(2rem,1.6rem + 1.8vw,3rem);
+  --s-4:clamp(2.6rem,1.85rem + 3.4vw,4.4rem);
+  --s-5:clamp(3.4rem,2.2rem + 5.2vw,6.2rem);
+  --gutter:clamp(1.25rem,5vw,4.5rem);
+  --maxw:76rem;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);background:var(--char);color:var(--ink);font-size:var(--s-0);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:var(--brass);color:var(--char-3)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.serif{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-0.005em}
+.serif em{font-style:italic;font-weight:400}
+.jp{font-family:var(--jp)}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.pad{padding-block:clamp(4.5rem,9vw,8.5rem)}
+section[id]{scroll-margin-top:5.5rem}
+
+.meta{font-size:var(--s--1);letter-spacing:0.24em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+.dotline{display:flex;flex-wrap:wrap;gap:0.5rem 1.1rem;align-items:center;font-size:var(--s--1);letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:var(--ink-faint)}
+.dotline span{display:inline-flex;align-items:center;gap:1.1rem}
+.dotline span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:currentColor;opacity:0.7}
+
+.btn{display:inline-flex;align-items:center;gap:0.6rem;font-weight:600;font-size:var(--s--1);letter-spacing:0.09em;text-transform:uppercase;padding:0.95rem 1.7rem;border-radius:1px;min-height:44px;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);border:1px solid transparent;font-family:var(--sans)}
+.btn .a{transition:transform .35s var(--ease);display:inline-block}
+.btn:hover .a{transform:translateX(4px)}
+.btn:active{transform:translateY(1px)}
+.btn--solid{background:var(--brass);color:var(--char-3);border-color:var(--brass)}
+.btn--solid:hover{background:transparent;color:var(--brass)}
+.btn--outline{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn--outline:hover{border-color:var(--ink);background:var(--ink);color:var(--char-3)}
+.tlink{display:inline-flex;align-items:center;gap:0.5rem;font-weight:600;font-size:var(--s--1);letter-spacing:0.09em;text-transform:uppercase;color:var(--brass);position:relative;padding-block:0.2rem}
+.tlink::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.tlink:hover::after{transform:scaleX(1)}
+.tlink .a{transition:transform .35s var(--ease);display:inline-block}
+.tlink:hover .a{transform:translateX(3px)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-1{transition-delay:.08s}
+.reveal-2{transition-delay:.16s}
+.reveal-3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:clamp(1rem,2.2vw,1.5rem) var(--gutter);transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease),backdrop-filter .5s var(--ease)}
+.nav .brand{display:flex;align-items:center;gap:0.7rem;font-family:var(--serif);font-weight:600;font-size:1.2rem;letter-spacing:0.3em;color:var(--bone);text-transform:uppercase}
+.nav .brand .mark{width:26px;height:26px;flex:none}
+.nav .brand small{display:block;font-family:var(--sans);font-size:0.56rem;letter-spacing:0.32em;font-weight:500;color:var(--ink-faint);margin-top:3px;text-transform:uppercase}
+.nav.scrolled{background:oklch(0.115 0.007 45 / 0.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding-block:clamp(0.7rem,1.3vw,0.95rem)}
+.nav-links{display:none;gap:clamp(1.3rem,2.4vw,2.2rem);align-items:center}
+.nav-links a{font-size:var(--s--1);letter-spacing:0.13em;text-transform:uppercase;font-weight:500;color:oklch(0.94 0.006 80 / 0.78);transition:color .3s;position:relative;padding-block:.25rem}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover{color:var(--bone)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav .btn{display:none}
+.burger{display:inline-flex;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+.burger span{width:22px;height:1.5px;background:var(--bone);transition:transform .4s var(--ease),opacity .3s}
+.nav-open .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-open .burger span:nth-child(2){opacity:0}
+.nav-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(min-width:940px){.nav-links{display:flex}.nav .btn{display:inline-flex}.burger{display:none}}
+
+.drawer{position:fixed;inset:0;z-index:90;background:var(--char-3);display:flex;flex-direction:column;justify-content:center;gap:0.2rem;padding:var(--gutter);transform:translateY(-100%);transition:transform .55s var(--ease);visibility:hidden}
+.nav-open .drawer{transform:none;visibility:visible}
+.drawer a{font-family:var(--serif);font-size:clamp(1.9rem,8vw,2.6rem);color:var(--bone);padding:0.5rem 0;border-bottom:1px solid var(--line)}
+.drawer .btn{margin-top:1.4rem;align-self:flex-start}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--char-3)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;transform:scale(1.04);animation:heroIn 1.8s var(--ease) both}
+@keyframes heroIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1.04)}}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.92) 0%,oklch(0.09 0.006 45 / 0.55) 38%,oklch(0.09 0.006 45 / 0.18) 62%,oklch(0.09 0.006 45 / 0.5) 100%),linear-gradient(100deg,oklch(0.09 0.006 45 / 0.55),transparent 45%)}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;padding:clamp(6.5rem,14vh,9rem) var(--gutter) clamp(2.6rem,6vh,4rem);width:100%}
+.hero-inner .meta{margin-bottom:1.4rem}
+.hero-inner h1{font-family:var(--serif);font-weight:500;font-size:var(--s-5);color:var(--bone);line-height:1.03;letter-spacing:-0.01em;max-width:16ch;text-wrap:balance}
+.hero-inner h1 em{font-style:italic;font-weight:400;display:block;color:var(--brass)}
+.hero-inner .lede{max-width:40ch;color:oklch(0.94 0.006 80 / 0.82);font-weight:400;font-size:var(--s-1);line-height:1.55;margin-top:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 1.6rem;margin:2.3rem 0 2.6rem}
+.hero-actions .tlink{color:oklch(0.94 0.006 80 / 0.85)}
+.hero-foot{padding-top:1.7rem;border-top:1px solid var(--line)}
+.scrollcue{position:absolute;left:var(--gutter);bottom:1.4rem;z-index:2;display:none;align-items:center;gap:.7rem;color:oklch(0.94 0.006 80 / 0.6);font-size:var(--s--1);letter-spacing:.14em;text-transform:uppercase}
+.scrollcue .ln{width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:700px){.scrollcue{display:flex}}
+@media(prefers-reduced-motion:reduce){.scrollcue .ln{animation:none}.hero-media img{animation:none}}
+
+/* SECTION HEAD */
+.head{max-width:42rem}
+.head.center{text-align:center;margin-inline:auto}
+.head h2{font-size:var(--s-3);margin:1rem 0 1.1rem;color:var(--bone)}
+.head p{color:var(--ink-soft);font-size:var(--s-1);font-weight:400;max-width:44ch}
+.head.center p{margin-inline:auto}
+
+/* STORY */
+.story{background:var(--char-2);position:relative;overflow:hidden}
+.story-grid{display:grid;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.story-kanji{font-family:var(--jp);font-weight:700;font-size:clamp(6rem,26vw,13rem);line-height:1;color:oklch(0.94 0.006 80 / 0.05);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;z-index:0}
+.story-copy{position:relative;z-index:1}
+.story-copy .jp-line{font-family:var(--jp);font-size:var(--s-2);color:var(--brass);margin-bottom:0.6rem}
+.story-copy h2{font-size:var(--s-3);color:var(--bone);margin-bottom:1.3rem}
+.story-copy p{color:var(--ink-soft);font-size:var(--s-1);max-width:46ch;margin-bottom:1.1rem}
+.story-copy p:last-of-type{margin-bottom:0}
+.enso-wrap{display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.enso-wrap svg{width:min(100%,340px);height:auto}
+.enso-stroke{fill:none;stroke:var(--brass);stroke-width:5;stroke-linecap:round}
+@media(min-width:860px){.story-grid{grid-template-columns:1.1fr 0.9fr}}
+
+/* OMAKASE */
+.omakase{background:var(--char)}
+.course-list{margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--line)}
+.course{display:grid;grid-template-columns:2.6rem 1fr auto;gap:1rem 1.4rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.course .num{font-family:var(--serif);font-size:var(--s-1);color:var(--brass);font-weight:500}
+.course .names{display:flex;flex-direction:column;gap:.15rem}
+.course .jp{font-size:var(--s-1);color:var(--bone);font-weight:500}
+.course .en{font-size:var(--s--1);letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
+.course .note{font-size:var(--s--1);color:var(--ink-faint);text-align:right;max-width:14rem}
+.course.more{grid-template-columns:1fr}
+.course.more p{color:var(--ink-faint);font-style:italic;font-family:var(--serif);font-size:var(--s-1)}
+.omakase-info{display:flex;flex-wrap:wrap;gap:2.2rem 3rem;align-items:flex-end;justify-content:space-between;margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--line-2)}
+.price-block .price{font-family:var(--serif);font-size:var(--s-3);color:var(--bone)}
+.price-block .sub{color:var(--ink-soft);font-size:var(--s--1);letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem}
+@media(min-width:640px){.course{grid-template-columns:3rem 1fr auto}}
+
+/* GALLERY */
+.gallery{background:var(--char-3);display:flex;flex-direction:column}
+.g-item{position:relative;overflow:hidden;min-height:56svh;display:flex;align-items:flex-end}
+.g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.g-item:hover img{transform:scale(1.045)}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.75),transparent 55%)}
+.g-cap{position:relative;z-index:1;padding:clamp(1.6rem,4vw,3rem) var(--gutter);color:var(--bone)}
+.g-cap .jp{display:block;font-family:var(--jp);color:var(--brass);font-size:var(--s-1);margin-bottom:.35rem}
+.g-cap .en{font-size:var(--s--1);letter-spacing:.14em;text-transform:uppercase;color:oklch(0.94 0.006 80 / 0.75)}
+
+/* CHEF */
+.chef{background:var(--char-2)}
+.chef-grid{display:grid;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.chef-photo{position:relative;overflow:hidden;border-radius:2px}
+.chef-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.chef-copy .jp-line{font-family:var(--jp);font-size:var(--s-1);color:var(--brass);margin-bottom:.5rem}
+.chef-copy h2{font-size:var(--s-3);color:var(--bone);margin-bottom:1.2rem}
+.chef-copy p{color:var(--ink-soft);font-size:var(--s-1);max-width:46ch;margin-bottom:1.1rem}
+.chef-quote{margin-top:1.6rem;padding-left:1.3rem;border-left:2px solid var(--brass)}
+.chef-quote p{font-family:var(--serif);font-style:italic;font-size:var(--s-2);color:var(--bone);line-height:1.35}
+.chef-quote cite{display:block;margin-top:.7rem;font-style:normal;font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+@media(min-width:860px){.chef-grid{grid-template-columns:0.85fr 1.15fr}}
+
+/* RESERVE */
+.reserve{background:var(--char)}
+.reserve-panel{max-width:44rem;margin-inline:auto;background:var(--char-3);border:1px solid var(--line);border-radius:2px;padding:clamp(1.8rem,5vw,3.2rem)}
+.field-row{display:grid;gap:1.1rem;margin-bottom:1.1rem}
+@media(min-width:600px){.field-row.cols-2{grid-template-columns:1fr 1fr}.field-row.cols-3{grid-template-columns:1fr 1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:.5rem}
+.field label{font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+.field input,.field select,.field textarea{background:var(--char-2);border:1px solid var(--line-2);color:var(--ink);font-family:var(--sans);font-size:var(--s-0);padding:0.85rem 1rem;border-radius:1px;transition:border-color .3s,background .3s;min-height:44px}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brass);background:oklch(0.198 0.010 52 / 0.9)}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-faint)}
+.field.optional label span{color:var(--ink-faint);text-transform:none;letter-spacing:0;font-weight:400}
+.seat-toggle{display:flex;gap:.7rem;flex-wrap:wrap}
+.seat-toggle input{position:absolute;opacity:0;pointer-events:none}
+.seat-toggle label{flex:1;min-width:9rem;text-align:center;border:1px solid var(--line-2);padding:0.85rem 1rem;border-radius:1px;font-size:var(--s--1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.seat-toggle input:checked + label{border-color:var(--brass);color:var(--brass);background:oklch(0.79 0.09 80 / 0.08)}
+.seat-toggle input:focus-visible + label{outline:2px solid var(--brass);outline-offset:2px}
+.reserve-note{font-size:var(--s--1);color:var(--ink-faint);margin-top:1.6rem;line-height:1.6}
+.reserve-submit{margin-top:1.8rem;width:100%;justify-content:center}
+.reserve-confirm{text-align:center;padding-block:1.5rem}
+.reserve-confirm .mark{width:44px;height:44px;margin:0 auto 1.4rem}
+.reserve-confirm h3{font-family:var(--serif);font-size:var(--s-3);color:var(--bone);margin-bottom:.9rem}
+.reserve-confirm p{color:var(--ink-soft);font-size:var(--s-1);max-width:34rem;margin-inline:auto}
+.reserve-confirm .summary{margin:1.6rem auto;max-width:26rem;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:1.1rem;display:flex;flex-direction:column;gap:.55rem}
+.reserve-confirm .summary div{display:flex;justify-content:space-between;gap:1rem;font-size:var(--s--1)}
+.reserve-confirm .summary dt{color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em}
+.reserve-confirm .summary dd{color:var(--bone);font-weight:500;text-align:right}
+.reserve-confirm .tlink{margin-top:1.6rem}
+[hidden]{display:none !important}
+
+/* VISIT */
+.visit{background:var(--char-2)}
+.visit-grid{display:grid;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.visit-copy .jp-line{font-family:var(--jp);font-size:var(--s-1);color:var(--brass);margin-bottom:.5rem}
+.visit-copy h2{font-size:var(--s-3);color:var(--bone);margin-bottom:1.4rem}
+.visit-list{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem}
+.visit-list dt{font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:.35rem}
+.visit-list dd{color:var(--ink-soft);font-size:var(--s-1)}
+.visit-media{position:relative}
+.visit-photo{position:relative;overflow:hidden;border-radius:2px}
+.visit-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.visit-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.55),transparent 45%)}
+.mapline{position:absolute;left:1.2rem;bottom:1.2rem;right:1.2rem;background:oklch(0.09 0.006 45 / 0.72);backdrop-filter:blur(6px);border:1px solid var(--line-2);border-radius:1px;padding:1rem 1.2rem;display:flex;align-items:center;gap:.9rem}
+.mapline svg{flex:none;width:34px;height:34px}
+.mapline p{font-size:var(--s--1);color:var(--ink-soft);line-height:1.5}
+.mapline strong{display:block;color:var(--bone);font-weight:600;letter-spacing:.02em}
+@media(min-width:860px){.visit-grid{grid-template-columns:1fr 0.95fr}}
+
+/* FOOTER */
+footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-top:1px solid var(--line)}
+.foot-grid{display:grid;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.foot-brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.2rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bone)}
+.foot-brand svg{width:24px;height:24px;flex:none}
+.foot-col h4{font-size:var(--s--1);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:1rem}
+.foot-col ul{display:flex;flex-direction:column;gap:.65rem}
+.foot-col a,.foot-col p{color:var(--ink-soft);font-size:var(--s-0)}
+.foot-col a:hover{color:var(--brass)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:1.6rem;font-size:var(--s--1);color:var(--ink-faint)}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14 C69 14 85 30 85 50 C85 68 71 84 52 85 C34 86 18 74 15 56 C13 45 16 35 23 27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+    <span>Ensō<small>Omakase Counter</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#story">Story</a>
+    <a href="#omakase">Omakase</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#chef">Chef</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <a href="#reserve" class="btn btn--solid">Reserve <span class="a">→</span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="drawer" id="drawer">
+  <a href="#story">Story</a>
+  <a href="#omakase">Omakase</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#chef">Chef</a>
+  <a href="#visit">Visit</a>
+  <a href="#reserve" class="btn btn--solid">Reserve <span class="a">→</span></a>
+</div>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-media">
+    <img src="ai-img/hero.webp" alt="A chef's hands plating a single piece of nigiri at a dark hinoki wood counter, warm brass pendant lights overhead.">
+  </div>
+  <div class="hero-inner">
+    <p class="meta">West Hollywood · Ten Seats · One Counter</p>
+    <h1 class="serif">Eighteen courses.<em>One unhurried evening.</em></h1>
+    <p class="lede">A quiet counter shaped around a single idea: let the fish, the rice, and the silence between courses do the talking.</p>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn btn--solid">Reserve Your Seat <span class="a">→</span></a>
+      <a href="#omakase" class="tlink">View the Omakase <span class="a">→</span></a>
+    </div>
+    <div class="hero-foot dotline">
+      <span>Tue – Sat, Two Seatings</span>
+      <span>8420 Melrose Place</span>
+      <span>$295 Per Guest</span>
+    </div>
+  </div>
+  <div class="scrollcue"><span class="ln"></span> Scroll</div>
+</section>
+
+<section class="story pad" id="story">
+  <span class="story-kanji jp" aria-hidden="true">円相</span>
+  <div class="wrap story-grid">
+    <div class="story-copy reveal">
+      <p class="jp-line jp">円相</p>
+      <h2 class="serif">Ensō — the circle drawn<br>in a single breath.</h2>
+      <p>In Japanese ink painting, the ensō is drawn in one uninterrupted stroke. It is never retouched, never corrected. Whatever the hand produces in that breath is the work — imperfect, honest, complete.</p>
+      <p>We built the counter around the same idea. There is no printed menu, no photograph of the food beforehand. You take the ten seats we have, on the evening we have them, and the chef decides everything else. Eighteen courses, one after another, until the circle closes.</p>
+      <p>What we ask of you is small: arrive on time, and let the evening move at its own pace.</p>
+    </div>
+    <div class="enso-wrap reveal reveal-2">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <path id="ensoPath" class="enso-stroke" d="M150 42 C204 42 248 86 248 148 C248 202 208 246 152 249 C102 251 62 216 53 166 C47 133 58 102 80 80"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="omakase pad" id="omakase">
+  <div class="wrap">
+    <div class="head center reveal">
+      <p class="meta">The Omakase</p>
+      <h2 class="serif">Eighteen Courses, Chef's Choice</h2>
+      <p>Sourced predominantly from the Toyosu market, with seasonal additions from California waters. The sequence changes nightly; what follows is a representative taste.</p>
+    </div>
+    <div class="course-list reveal reveal-1">
+      <div class="course">
+        <span class="num serif">01</span>
+        <span class="names"><span class="jp">Hamachi</span><span class="en">Yellowtail, Yuzu Kosho</span></span>
+        <span class="note">Amberjack, citrus chile</span>
+      </div>
+      <div class="course">
+        <span class="num serif">02</span>
+        <span class="names"><span class="jp">Kinmedai</span><span class="en">Golden Eye Snapper, Seared</span></span>
+        <span class="note">Straw-smoked skin</span>
+      </div>
+      <div class="course">
+        <span class="num serif">03</span>
+        <span class="names"><span class="jp">Uni</span><span class="en">Santa Barbara Sea Urchin</span></span>
+        <span class="note">Served in the shell</span>
+      </div>
+      <div class="course">
+        <span class="num serif">04</span>
+        <span class="names"><span class="jp">Toro</span><span class="en">Bluefin Tuna Belly</span></span>
+        <span class="note">House-aged four days</span>
+      </div>
+      <div class="course">
+        <span class="num serif">05</span>
+        <span class="names"><span class="jp">Kegani</span><span class="en">Horsehair Crab, Shiso</span></span>
+        <span class="note">Yuzu vinegar</span>
+      </div>
+      <div class="course">
+        <span class="num serif">06</span>
+        <span class="names"><span class="jp">Anago</span><span class="en">Saltwater Eel, House Tare</span></span>
+        <span class="note">Warm, off the grill</span>
+      </div>
+      <div class="course">
+        <span class="num serif">07</span>
+        <span class="names"><span class="jp">Wagyu</span><span class="en">A5 Miyazaki, Charcoal</span></span>
+        <span class="note">Binchotan-grilled</span>
+      </div>
+      <div class="course">
+        <span class="num serif">08</span>
+        <span class="names"><span class="jp">Tamago</span><span class="en">Sweet Egg Custard</span></span>
+        <span class="note">The last course</span>
+      </div>
+      <div class="course more">
+        <p>…and ten more courses, chef's choice, decided that afternoon at the market.</p>
+      </div>
+    </div>
+    <div class="omakase-info reveal reveal-2">
+      <div class="price-block">
+        <p class="price serif">$295 <span style="font-size:var(--s-1);color:var(--ink-soft)">per guest</span></p>
+        <p class="sub">Sake pairing +$145</p>
+      </div>
+      <a href="#reserve" class="btn btn--outline">Reserve a Seat <span class="a">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="g-item reveal">
+    <img src="ai-img/nigiri-macro.webp" alt="Close-up of a single piece of bluefin tuna nigiri, glossy with tare, resting on hand-formed rice.">
+    <div class="g-cap">
+      <span class="jp">一貫</span>
+      <span class="en">One Piece at a Time</span>
+    </div>
+  </div>
+  <div class="g-item reveal">
+    <img src="ai-img/sake-pour.webp" alt="A hand pouring sake from a ceramic flask into a small cup by candlelight at the counter.">
+    <div class="g-cap">
+      <span class="jp">一献</span>
+      <span class="en">Poured Between Courses</span>
+    </div>
+  </div>
+</section>
+
+<section class="chef pad" id="chef">
+  <div class="wrap chef-grid">
+    <div class="chef-photo reveal">
+      <img src="ai-img/chef-portrait.webp" alt="Portrait of Chef Kenji Sato standing at the sushi counter, arms crossed, in a dark chef's jacket.">
+    </div>
+    <div class="chef-copy reveal reveal-1">
+      <p class="jp-line jp">主人</p>
+      <h2 class="serif">Kenji Sato</h2>
+      <p>Chef Sato trained for twelve years at a small sushi-ya near Tsukiji before crossing the Pacific to run counters in New York and, eventually, Los Angeles. Ensō is the first counter that carries his name alone.</p>
+      <p>He buys nothing he hasn't seen that morning, keeps the menu in his head, and rarely repeats a sequence two nights in a row.</p>
+      <div class="chef-quote">
+        <p class="serif">"The circle is never perfect. That's what makes it honest."</p>
+        <cite>— Chef Kenji Sato</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reserve pad" id="reserve">
+  <div class="wrap">
+    <div class="head center reveal">
+      <p class="meta">Reservations</p>
+      <h2 class="serif">Reserve Your Seat</h2>
+      <p>Ten seats, two seatings nightly. We recommend booking two to three weeks ahead — parties of nine or more should call us directly.</p>
+    </div>
+
+    <div class="reserve-panel reveal reveal-1">
+      <form id="reserveForm" novalidate>
+        <div class="field-row cols-2">
+          <div class="field">
+            <label for="r-date">Date</label>
+            <input type="date" id="r-date" name="date" required>
+          </div>
+          <div class="field">
+            <label>Seating</label>
+            <div class="seat-toggle" role="radiogroup" aria-label="Seating time">
+              <input type="radio" id="r-seat-1" name="seating" value="6:00 PM" checked>
+              <label for="r-seat-1">6:00 PM</label>
+              <input type="radio" id="r-seat-2" name="seating" value="8:30 PM">
+              <label for="r-seat-2">8:30 PM</label>
+            </div>
+          </div>
+        </div>
+        <div class="field-row cols-2">
+          <div class="field">
+            <label for="r-party">Party Size</label>
+            <select id="r-party" name="party" required>
+              <option value="">Select</option>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6 Guests</option>
+              <option>7 Guests</option>
+              <option>8 Guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-name">Name</label>
+            <input type="text" id="r-name" name="name" placeholder="Full name" required>
+          </div>
+        </div>
+        <div class="field-row cols-2">
+          <div class="field">
+            <label for="r-phone">Phone</label>
+            <input type="tel" id="r-phone" name="phone" placeholder="(310) 555-0100" required>
+          </div>
+          <div class="field">
+            <label for="r-email">Email</label>
+            <input type="email" id="r-email" name="email" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field optional">
+            <label for="r-notes">Special Requests <span>(allergies, occasions — optional)</span></label>
+            <textarea id="r-notes" name="notes" placeholder="Let us know anything we should prepare for."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--solid reserve-submit">Request Reservation <span class="a">→</span></button>
+        <p class="reserve-note">Requests are confirmed personally by our reservationist, usually within twenty-four hours, by phone or email.</p>
+      </form>
+
+      <div class="reserve-confirm" id="reserveConfirm" hidden>
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14 C69 14 85 30 85 50 C85 68 71 84 52 85 C34 86 18 74 15 56 C13 45 16 35 23 27" fill="none" stroke="currentColor" style="color:var(--brass)" stroke-width="7" stroke-linecap="round"/></svg>
+        <h3 class="serif" tabindex="-1" id="confirmHeading">Request Received</h3>
+        <p>Thank you, <span id="confirmName">—</span>. We'll confirm your seat by phone or email within twenty-four hours.</p>
+        <dl class="summary">
+          <div><dt>Date</dt><dd id="confirmDate">—</dd></div>
+          <div><dt>Seating</dt><dd id="confirmSeating">—</dd></div>
+          <div><dt>Party</dt><dd id="confirmParty">—</dd></div>
+        </dl>
+        <button type="button" class="tlink" id="resetForm">Make Another Request <span class="a">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit pad" id="visit">
+  <div class="wrap visit-grid">
+    <div class="visit-copy reveal">
+      <p class="jp-line jp">場所</p>
+      <h2 class="serif">Visit</h2>
+      <dl class="visit-list">
+        <div>
+          <dt>Address</dt>
+          <dd>8420 Melrose Place<br>West Hollywood, CA 90069</dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>Tuesday – Saturday<br>Seatings at 6:00 PM &amp; 8:30 PM<br>Closed Sunday &amp; Monday</dd>
+        </div>
+        <div>
+          <dt>Dress</dt>
+          <dd>Smart, understated. No athletic wear.</dd>
+        </div>
+        <div>
+          <dt>Parking</dt>
+          <dd>Complimentary valet at the entrance.</dd>
+        </div>
+        <div>
+          <dt>Contact</dt>
+          <dd><a href="tel:+13105550142" class="tlink" style="display:inline">(310) 555-0142</a><br><a href="mailto:reservations@enso-la.com" class="tlink" style="display:inline;margin-top:.4rem">reservations@enso-la.com</a></dd>
+        </div>
+      </dl>
+      <a href="#reserve" class="btn btn--outline">Reserve a Seat <span class="a">→</span></a>
+    </div>
+    <div class="visit-media reveal reveal-1">
+      <div class="visit-photo">
+        <img src="ai-img/entrance.webp" alt="The unmarked charcoal entrance of Ensō at dusk, lit by a single brass wall sconce.">
+      </div>
+      <div class="mapline">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#c9a35f" stroke-width="1.4" opacity="0.8"><path d="M2 20 H58 M2 40 H58 M20 2 V58 M40 2 V58"/></g><circle cx="30" cy="30" r="6" fill="#c9a35f"/><circle cx="30" cy="30" r="10" fill="none" stroke="#c9a35f" stroke-width="1.4" opacity="0.5"/></svg>
+        <p><strong>Melrose Place</strong>Between Sweetzer &amp; Harper — look for the brass sconce, not a sign.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14 C69 14 85 30 85 50 C85 68 71 84 52 85 C34 86 18 74 15 56 C13 45 16 35 23 27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+          Ensō
+        </div>
+        <p style="margin-top:1rem;max-width:26ch">An intimate omakase counter in West Hollywood. Ten seats, eighteen courses, one evening.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#omakase">Omakase</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#chef">Chef</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#visit">8420 Melrose Place</a></li>
+          <li><a href="#visit">West Hollywood, CA 90069</a></li>
+          <li><a href="tel:+13105550142">(310) 555-0142</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#" rel="noopener">Instagram — @enso.la</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ensō. All rights reserved.</span>
+      <span>Reservations required. Ten seats nightly.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Nav scroll state
+  var nav = document.getElementById('nav');
+  var onScroll = function(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+  };
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // Mobile drawer
+  var burger = document.getElementById('burger');
+  var drawer = document.getElementById('drawer');
+  var toggleDrawer = function(open){
+    var isOpen = open !== undefined ? open : !document.body.classList.contains('nav-open');
+    document.body.classList.toggle('nav-open', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', function(){ toggleDrawer(); });
+  drawer.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ toggleDrawer(false); });
+  });
+
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Ensō draw-on-scroll
+  var ensoPath = document.getElementById('ensoPath');
+  if(ensoPath){
+    if(reduce){
+      ensoPath.style.strokeDasharray = 'none';
+    } else {
+      var len = ensoPath.getTotalLength();
+      ensoPath.style.strokeDasharray = len;
+      ensoPath.style.strokeDashoffset = len;
+      ensoPath.style.transition = 'stroke-dashoffset 2.2s ' + 'cubic-bezier(0.22,1,0.36,1)';
+      if('IntersectionObserver' in window){
+        var ioEnso = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              ensoPath.style.strokeDashoffset = 0;
+              ioEnso.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        ioEnso.observe(ensoPath);
+      } else {
+        ensoPath.style.strokeDashoffset = 0;
+      }
+    }
+  }
+
+  // Reservation date minimum = today
+  var dateInput = document.getElementById('r-date');
+  if(dateInput){
+    var today = new Date();
+    var iso = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+    dateInput.min = iso;
+  }
+
+  // Reservation mock submit
+  var form = document.getElementById('reserveForm');
+  var confirm = document.getElementById('reserveConfirm');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      var data = new FormData(form);
+      var name = (data.get('name') || '').toString().trim().split(' ')[0] || 'Guest';
+      var dateVal = data.get('date');
+      var dateFormatted = dateVal ? new Date(dateVal + 'T00:00:00').toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' }) : '—';
+
+      document.getElementById('confirmName').textContent = name;
+      document.getElementById('confirmDate').textContent = dateFormatted;
+      document.getElementById('confirmSeating').textContent = data.get('seating') || '—';
+      document.getElementById('confirmParty').textContent = data.get('party') || '—';
+
+      form.hidden = true;
+      confirm.hidden = false;
+      var heading = document.getElementById('confirmHeading');
+      heading.focus({ preventScroll:true });
+    });
+  }
+
+  var resetBtn = document.getElementById('resetForm');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      form.reset();
+      form.hidden = false;
+      confirm.hidden = true;
+      form.querySelector('#r-date').focus({ preventScroll:true });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
