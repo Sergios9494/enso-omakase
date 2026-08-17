@@ -47,6 +47,8 @@ a{color:inherit;text-decoration:none}
 ul{list-style:none}
 ::selection{background:var(--brass);color:var(--char-3)}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+/* Headings focused programmatically to announce a new view — no visible ring. */
+#dishTitle:focus,#dishTitle:focus-visible,#confirmHeading:focus,#confirmHeading:focus-visible{outline:none}
 .serif{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-0.005em}
 .serif em{font-style:italic;font-weight:400}
 .jp{font-family:var(--jp)}
@@ -155,10 +157,13 @@ section[id]{scroll-margin-top:5.5rem}
 /* OMAKASE */
 .omakase{background:var(--char)}
 .course-list{margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--line)}
-.course{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;padding:1rem 0;border-bottom:1px solid var(--line)}
-.course-thumb{width:clamp(3.1rem,8vw,4.4rem);aspect-ratio:1;flex:none;overflow:hidden;border-radius:2px;background:var(--char-3);border:1px solid var(--line)}
+.course{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;padding:1.1rem 0;width:100%;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .4s var(--ease)}
+.course:hover,.course:focus-visible{background:oklch(0.94 0.006 80 / 0.025)}
+.course-thumb{width:clamp(5rem,12vw,7.5rem);aspect-ratio:1;flex:none;overflow:hidden;border-radius:2px;background:var(--char-3);border:1px solid var(--line)}
 .course-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.course:hover .course-thumb img{transform:scale(1.09)}
+.course:hover .course-thumb img,.course:focus-visible .course-thumb img{transform:scale(1.07)}
+.course-cue{flex:none;margin-left:1.1rem;color:var(--brass);font-size:var(--s-1);opacity:0;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.course:hover .course-cue,.course:focus-visible .course-cue{opacity:1;transform:translateX(3px)}
 .course .num{font-family:var(--serif);font-size:var(--s-1);color:var(--brass);font-weight:500;flex:none;width:1.9rem}
 .course .names{display:flex;flex-direction:column;gap:.15rem;flex:1 1 11rem;min-width:0}
 .course .jp{font-size:var(--s-1);color:var(--bone);font-weight:500}
@@ -168,8 +173,31 @@ section[id]{scroll-margin-top:5.5rem}
 .course.more p{color:var(--ink-faint);font-style:italic;font-family:var(--serif);font-size:var(--s-1)}
 /* Narrow screens: drop the note to its own line, aligned under the dish name. */
 @media(max-width:680px){
-  .course .note{flex:1 1 100%;margin-left:calc(clamp(3.1rem,8vw,4.4rem) + 4.5rem);text-align:left;max-width:none}
+  .course .note{flex:1 1 100%;margin-left:calc(clamp(5rem,12vw,7.5rem) + 4.6rem);text-align:left;max-width:none}
+  .course-cue{display:none}
 }
+
+/* DISH MODAL */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,2.5rem)}
+.modal-backdrop{position:absolute;inset:0;background:oklch(0.09 0.006 45 / 0.86);backdrop-filter:blur(6px);animation:mFade .35s var(--ease) both}
+.modal-panel{position:relative;z-index:1;width:min(100%,54rem);max-height:min(90svh,44rem);overflow:auto;background:var(--char-2);border:1px solid var(--line-2);border-radius:2px;display:grid;grid-template-columns:1fr;animation:mIn .45s var(--ease) both}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.modal-media{position:relative;background:var(--char-3)}
+.modal-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.modal-body{padding:clamp(1.6rem,4vw,2.6rem);display:flex;flex-direction:column}
+.modal-body h3{font-size:var(--s-3);color:var(--bone);margin:.7rem 0 .4rem}
+.modal-sub{font-size:var(--s--1);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.modal-desc{color:var(--ink-soft);font-size:var(--s-1);margin-top:1.2rem}
+.modal-note{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.modal-body .btn{margin-top:1.8rem;align-self:flex-start}
+.modal-close{position:absolute;top:.6rem;right:.6rem;z-index:2;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:oklch(0.09 0.006 45 / 0.55);border:1px solid var(--line-2);border-radius:50%;color:var(--bone);font-size:1.3rem;line-height:1;cursor:pointer;transition:background .3s,color .3s}
+.modal-close:hover{background:var(--brass);color:var(--char-3);border-color:var(--brass)}
+body.modal-open{overflow:hidden}
+@media(max-width:719px){.modal-media img{aspect-ratio:4/3}}
+@media(min-width:720px){.modal-panel{grid-template-columns:0.9fr 1.1fr}.modal-media img{height:100%;aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){.modal-backdrop,.modal-panel{animation:none}}
 @media(prefers-reduced-motion:reduce){.course:hover .course-thumb img{transform:none}}
 .omakase-info{display:flex;flex-wrap:wrap;gap:2.2rem 3rem;align-items:flex-end;justify-content:space-between;margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--line-2)}
 .price-block .price{font-family:var(--serif);font-size:var(--s-3);color:var(--bone)}
@@ -355,54 +383,70 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       <p>Sourced predominantly from the Toyosu market, with seasonal additions from California waters. The sequence changes nightly; what follows is a representative taste.</p>
     </div>
     <div class="course-list reveal reveal-1">
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c1-hamachi.webp" alt="Yellowtail nigiri topped with a dab of yuzu kosho." loading="lazy" width="1100" height="1100"></span>
+      <button type="button" class="course" data-img="ai-img/c1-hamachi.webp" data-alt="Yellowtail nigiri topped with a dab of yuzu kosho." data-num="01" data-jp="Hamachi" data-en="Yellowtail, Yuzu Kosho" data-note="Amberjack, citrus chile">
+        <span class="course-thumb"><img src="ai-img/c1-hamachi.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">01</span>
         <span class="names"><span class="jp">Hamachi</span><span class="en">Yellowtail, Yuzu Kosho</span></span>
         <span class="note">Amberjack, citrus chile</span>
-      </div>
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c2-kinmedai.webp" alt="Golden eye snapper nigiri with seared, straw-smoked skin." loading="lazy" width="1100" height="1100"></span>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>Raised off the coast of Kyushu and cut thick enough to keep its snap. The yuzu kosho — fermented chile and citrus peel — goes under the fish rather than on it, so the heat arrives a beat after the sweetness.</span>
+      </button>
+      <button type="button" class="course" data-img="ai-img/c2-kinmedai.webp" data-alt="Golden eye snapper nigiri with seared, straw-smoked skin." data-num="02" data-jp="Kinmedai" data-en="Golden Eye Snapper, Seared" data-note="Straw-smoked skin">
+        <span class="course-thumb"><img src="ai-img/c2-kinmedai.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">02</span>
         <span class="names"><span class="jp">Kinmedai</span><span class="en">Golden Eye Snapper, Seared</span></span>
         <span class="note">Straw-smoked skin</span>
-      </div>
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c3-uni.webp" alt="Santa Barbara sea urchin served in its spiny shell." loading="lazy" width="1100" height="1100"></span>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>The skin is seared for a few seconds over burning rice straw, which blisters it and leaves a smoke that does not outlast the bite. Underneath, the flesh stays raw and soft.</span>
+      </button>
+      <button type="button" class="course" data-img="ai-img/c3-uni.webp" data-alt="Santa Barbara sea urchin served in its spiny shell." data-num="03" data-jp="Uni" data-en="Santa Barbara Sea Urchin" data-note="Served in the shell">
+        <span class="course-thumb"><img src="ai-img/c3-uni.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">03</span>
         <span class="names"><span class="jp">Uni</span><span class="en">Santa Barbara Sea Urchin</span></span>
         <span class="note">Served in the shell</span>
-      </div>
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c4-toro.webp" alt="Marbled bluefin tuna belly nigiri brushed with tare." loading="lazy" width="1100" height="1100"></span>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>Divers bring it up from the kelp beds off Santa Barbara and it reaches the counter still in its shell. We serve it as it comes — no soy, nothing added, a small spoon.</span>
+      </button>
+      <button type="button" class="course" data-img="ai-img/c4-toro.webp" data-alt="Marbled bluefin tuna belly nigiri brushed with tare." data-num="04" data-jp="Toro" data-en="Bluefin Tuna Belly" data-note="House-aged four days">
+        <span class="course-thumb"><img src="ai-img/c4-toro.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">04</span>
         <span class="names"><span class="jp">Toro</span><span class="en">Bluefin Tuna Belly</span></span>
         <span class="note">House-aged four days</span>
-      </div>
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c5-kegani.webp" alt="Horsehair crab meat in a dark ceramic bowl with shiso." loading="lazy" width="1100" height="1100"></span>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>The fattiest cut of the belly, aged four days so the flesh relaxes and the flavour deepens. Brushed with tare and served close to body temperature, at the point where the fat begins to give.</span>
+      </button>
+      <button type="button" class="course" data-img="ai-img/c5-kegani.webp" data-alt="Horsehair crab meat in a dark ceramic bowl with shiso." data-num="05" data-jp="Kegani" data-en="Horsehair Crab, Shiso" data-note="Yuzu vinegar">
+        <span class="course-thumb"><img src="ai-img/c5-kegani.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">05</span>
         <span class="names"><span class="jp">Kegani</span><span class="en">Horsehair Crab, Shiso</span></span>
         <span class="note">Yuzu vinegar</span>
-      </div>
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c6-anago.webp" alt="Grilled saltwater eel glazed with house tare over rice." loading="lazy" width="1100" height="1100"></span>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>Hokkaido horsehair crab, steamed whole and picked by hand the same afternoon. Dressed with shiso and a yuzu vinegar cut thin enough to read as citrus rather than acid.</span>
+      </button>
+      <button type="button" class="course" data-img="ai-img/c6-anago.webp" data-alt="Grilled saltwater eel glazed with house tare over rice." data-num="06" data-jp="Anago" data-en="Saltwater Eel, House Tare" data-note="Warm, off the grill">
+        <span class="course-thumb"><img src="ai-img/c6-anago.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">06</span>
         <span class="names"><span class="jp">Anago</span><span class="en">Saltwater Eel, House Tare</span></span>
         <span class="note">Warm, off the grill</span>
-      </div>
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c7-wagyu.webp" alt="A5 Miyazaki wagyu seared over binchotan charcoal." loading="lazy" width="1100" height="1100"></span>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>Simmered until it needs no knife, then finished over the grill and painted with a tare the kitchen has kept going since we opened. It arrives warm, which is the whole point.</span>
+      </button>
+      <button type="button" class="course" data-img="ai-img/c7-wagyu.webp" data-alt="A5 Miyazaki wagyu seared over binchotan charcoal." data-num="07" data-jp="Wagyu" data-en="A5 Miyazaki, Charcoal" data-note="Binchotan-grilled">
+        <span class="course-thumb"><img src="ai-img/c7-wagyu.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">07</span>
         <span class="names"><span class="jp">Wagyu</span><span class="en">A5 Miyazaki, Charcoal</span></span>
         <span class="note">Binchotan-grilled</span>
-      </div>
-      <div class="course">
-        <span class="course-thumb"><img src="ai-img/c8-tamago.webp" alt="A slice of layered sweet egg custard tamagoyaki." loading="lazy" width="1100" height="1100"></span>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>A5 from Miyazaki, a single slice, seared over binchotan until the surface caramelises and the marbling turns liquid. Beyond salt, the charcoal is the only seasoning.</span>
+      </button>
+      <button type="button" class="course" data-img="ai-img/c8-tamago.webp" data-alt="A slice of layered sweet egg custard tamagoyaki." data-num="08" data-jp="Tamago" data-en="Sweet Egg Custard" data-note="The last course">
+        <span class="course-thumb"><img src="ai-img/c8-tamago.webp" alt="" loading="lazy" width="1100" height="1100"></span>
         <span class="num serif">08</span>
         <span class="names"><span class="jp">Tamago</span><span class="en">Sweet Egg Custard</span></span>
         <span class="note">The last course</span>
-      </div>
+        <span class="course-cue" aria-hidden="true">+</span>
+        <span class="course-full" hidden>Egg, dashi and a little sugar, cooked in thin layers folded one over another until it sets like custard. It closes the meal the way a full stop closes a sentence.</span>
+      </button>
       <div class="course more">
         <p>…and ten more courses, chef's choice, decided that afternoon at the market.</p>
       </div>
@@ -599,6 +643,22 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 
 </main>
 
+<div class="modal" id="dishModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="dishTitle">
+    <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+    <div class="modal-media"><img id="dishImg" src="" alt=""></div>
+    <div class="modal-body">
+      <p class="meta" id="dishNum">Course 01</p>
+      <h3 class="serif" id="dishTitle" tabindex="-1">Hamachi</h3>
+      <p class="modal-sub" id="dishEn">Yellowtail, Yuzu Kosho</p>
+      <p class="modal-desc" id="dishDesc"></p>
+      <p class="modal-note" id="dishNote"></p>
+      <a href="#reserve" class="btn btn--solid" data-close>Reserve Your Seat <span class="a">→</span></a>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -759,6 +819,66 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     film.src = (small && film.dataset.srcSm) ? film.dataset.srcSm : film.dataset.src;
     film.load();
     if(syncDuration()) enableFilm();
+  })();
+
+  // Dish detail modal
+  (function(){
+    var modal = document.getElementById('dishModal');
+    var courses = document.querySelectorAll('.course[data-jp]');
+    if(!modal || !courses.length) return;
+
+    var panel = modal.querySelector('.modal-panel');
+    var img = document.getElementById('dishImg');
+    var elNum = document.getElementById('dishNum');
+    var elTitle = document.getElementById('dishTitle');
+    var elEn = document.getElementById('dishEn');
+    var elDesc = document.getElementById('dishDesc');
+    var elNote = document.getElementById('dishNote');
+    var lastTrigger = null;
+
+    var open = function(course){
+      var d = course.dataset;
+      var full = course.querySelector('.course-full');
+      img.src = d.img;
+      img.alt = d.alt || '';
+      elNum.textContent = 'Course ' + d.num;
+      elTitle.textContent = d.jp;
+      elEn.textContent = d.en;
+      elDesc.textContent = full ? full.textContent : '';
+      elNote.textContent = d.note;
+      lastTrigger = course;
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      elTitle.focus({ preventScroll:true });
+    };
+
+    var close = function(){
+      if(modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if(lastTrigger){ lastTrigger.focus({ preventScroll:true }); lastTrigger = null; }
+    };
+
+    courses.forEach(function(course){
+      course.addEventListener('click', function(){ open(course); });
+    });
+
+    modal.addEventListener('click', function(e){
+      if(e.target.closest('[data-close]')) close();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(modal.hidden) return;
+      if(e.key === 'Escape'){ close(); return; }
+      if(e.key !== 'Tab') return;
+      // Keep focus inside the dialog while it is open.
+      var focusable = panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])');
+      if(!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
   })();
 
   // Scroll reveal
