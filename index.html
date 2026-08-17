@@ -162,15 +162,28 @@ section[id]{scroll-margin-top:5.5rem}
 .price-block .sub{color:var(--ink-soft);font-size:var(--s--1);letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem}
 @media(min-width:640px){.course{grid-template-columns:3rem 1fr auto}}
 
+/* INTERLUDE */
+.interlude{position:relative;isolation:isolate;overflow:hidden;min-height:min(58svh,32rem);display:flex;align-items:center;justify-content:center;padding:clamp(3.5rem,8vw,6rem) var(--gutter)}
+.interlude img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(0.4) saturate(0.7) contrast(1.06)}
+.interlude::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 50%,oklch(0.09 0.006 45 / 0.42),oklch(0.09 0.006 45 / 0.9))}
+.interlude-copy{max-width:36rem;text-align:center}
+.interlude-copy .jp-mark{font-family:var(--jp);color:var(--brass);font-size:var(--s-1);letter-spacing:.2em;margin-bottom:1rem}
+.interlude-copy p.serif{font-size:var(--s-2);color:var(--bone);line-height:1.4;font-style:italic;font-weight:400}
+
 /* GALLERY */
 .gallery{background:var(--char-3);display:flex;flex-direction:column}
 .g-item{position:relative;overflow:hidden;min-height:56svh;display:flex;align-items:flex-end}
 .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .g-item:hover img{transform:scale(1.045)}
-.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.75),transparent 55%)}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.78),transparent 58%)}
 .g-cap{position:relative;z-index:1;padding:clamp(1.6rem,4vw,3rem) var(--gutter);color:var(--bone)}
 .g-cap .jp{display:block;font-family:var(--jp);color:var(--brass);font-size:var(--s-1);margin-bottom:.35rem}
 .g-cap .en{font-size:var(--s--1);letter-spacing:.14em;text-transform:uppercase;color:oklch(0.94 0.006 80 / 0.75)}
+.g-wide{min-height:min(74svh,42rem)}
+.g-row{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line)}
+.g-row .g-item{min-height:60svh}
+.g-row .g-cap{padding:clamp(1.4rem,3vw,2rem) clamp(1.25rem,2.5vw,2rem)}
+@media(min-width:820px){.g-row{grid-template-columns:repeat(3,1fr)}}
 
 /* CHEF */
 .chef{background:var(--char-2)}
@@ -378,19 +391,43 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
   </div>
 </section>
 
+<section class="interlude">
+  <img src="ai-img/counter-still.webp" alt="An empty counter with a lit candle and a cup of tea steaming in the quiet before service.">
+  <div class="interlude-copy reveal">
+    <p class="jp-mark">静寂</p>
+    <p class="serif">The hour before service. The rice rests, the counter is wiped once more, and the room goes quiet.</p>
+  </div>
+</section>
+
 <section class="gallery" id="gallery">
-  <div class="g-item reveal">
-    <img src="ai-img/nigiri-macro.webp" alt="Close-up of a single piece of bluefin tuna nigiri, glossy with tare, resting on hand-formed rice.">
+  <div class="g-item g-wide reveal">
+    <img src="ai-img/dining-room.webp" alt="The hinoki counter and stools at Ensō before service, lit by a row of brass pendant lamps.">
     <div class="g-cap">
-      <span class="jp">一貫</span>
-      <span class="en">One Piece at a Time</span>
+      <span class="jp">白木</span>
+      <span class="en">The Counter, Before Service</span>
     </div>
   </div>
-  <div class="g-item reveal">
-    <img src="ai-img/sake-pour.webp" alt="A hand pouring sake from a ceramic flask into a small cup by candlelight at the counter.">
-    <div class="g-cap">
-      <span class="jp">一献</span>
-      <span class="en">Poured Between Courses</span>
+  <div class="g-row">
+    <div class="g-item reveal">
+      <img src="ai-img/knife-work.webp" alt="A chef's hands drawing a long yanagiba knife through a fillet of fish on a wooden board.">
+      <div class="g-cap">
+        <span class="jp">包丁</span>
+        <span class="en">One Draw of the Blade</span>
+      </div>
+    </div>
+    <div class="g-item reveal reveal-1">
+      <img src="ai-img/nigiri-macro.webp" alt="Close-up of a single piece of bluefin tuna nigiri, glossy with tare, resting on hand-formed rice.">
+      <div class="g-cap">
+        <span class="jp">一貫</span>
+        <span class="en">One Piece at a Time</span>
+      </div>
+    </div>
+    <div class="g-item reveal reveal-2">
+      <img src="ai-img/sake-pour.webp" alt="A hand pouring sake from a ceramic flask into a small cup by candlelight at the counter.">
+      <div class="g-cap">
+        <span class="jp">一献</span>
+        <span class="en">Poured Between Courses</span>
+      </div>
     </div>
   </div>
 </section>
