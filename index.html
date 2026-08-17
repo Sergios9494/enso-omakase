@@ -113,8 +113,12 @@ section[id]{scroll-margin-top:5.5rem}
 /* HERO — static by default; JS adds .is-film for the scroll-scrubbed arrival */
 .hero{position:relative;height:100svh;background:var(--char-3)}
 .hero-stage{position:relative;height:100svh;overflow:hidden;display:flex;isolation:isolate}
-.hero.is-film{height:440svh}
+.hero.is-film{height:580svh}
 .hero.is-film .hero-stage{position:sticky;top:0}
+/* Third beat: the menu's opening lines rise over the pinned dining room. */
+.hero-omakase{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-inline:var(--gutter);opacity:0;pointer-events:none;will-change:opacity,transform;background:radial-gradient(ellipse at center,oklch(0.09 0.006 45 / 0.6),oklch(0.09 0.006 45 / 0.86))}
+.hero-omakase h2{font-size:var(--s-3);color:var(--bone);margin:1.1rem 0 1.2rem;max-width:20ch;text-wrap:balance}
+.hero-omakase p:last-child{color:oklch(0.94 0.006 80 / 0.86);font-size:var(--s-1);max-width:46ch}
 /* Final beat: the dining room the doors open onto. */
 .hero-final{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
 .hero-dip{position:absolute;inset:0;background:oklch(0.09 0.006 45);opacity:0;pointer-events:none;will-change:opacity}
@@ -161,8 +165,8 @@ section[id]{scroll-margin-top:5.5rem}
 @media(min-width:860px){.story-grid{grid-template-columns:1.1fr 0.9fr}}
 
 /* OMAKASE */
-.omakase{background:var(--char)}
-.course-list{margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--line)}
+.omakase{background:var(--char);padding-block:clamp(2.25rem,4.5vw,3.75rem) clamp(4.5rem,9vw,8.5rem)}
+.course-list{margin-top:0;border-top:1px solid var(--line)}
 .course{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;padding:1.1rem 0;width:100%;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .4s var(--ease)}
 .course:hover,.course:focus-visible{background:oklch(0.94 0.006 80 / 0.025)}
 .course-thumb{width:clamp(5rem,12vw,7.5rem);aspect-ratio:1;flex:none;overflow:hidden;border-radius:2px;background:var(--char-3);border:1px solid var(--line)}
@@ -314,8 +318,8 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     <span>Ensō<small>Omakase Counter</small></span>
   </a>
   <div class="nav-links">
-    <a href="#story">Story</a>
     <a href="#omakase">Omakase</a>
+    <a href="#story">Story</a>
     <a href="#gallery">Gallery</a>
     <a href="#chef">Chef</a>
     <a href="#visit">Visit</a>
@@ -327,8 +331,8 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 </nav>
 
 <div class="drawer" id="drawer">
-  <a href="#story">Story</a>
   <a href="#omakase">Omakase</a>
+  <a href="#story">Story</a>
   <a href="#gallery">Gallery</a>
   <a href="#chef">Chef</a>
   <a href="#visit">Visit</a>
@@ -360,35 +364,17 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
         <span>$295 Per Guest</span>
       </div>
     </div>
+    <div class="hero-omakase" id="heroOmakase">
+      <p class="meta">The Omakase</p>
+      <h2 class="serif" id="omakaseHeading">Eighteen Courses, Chef's Choice</h2>
+      <p>Sourced predominantly from the Toyosu market, with seasonal additions from California waters. The sequence changes nightly; what follows is a representative taste.</p>
+    </div>
     <div class="scrollcue" id="scrollCue"><span class="ln"></span> Scroll</div>
   </div>
 </section>
 
-<section class="story pad" id="story">
-  <span class="story-kanji jp" aria-hidden="true">円相</span>
-  <div class="wrap story-grid">
-    <div class="story-copy reveal">
-      <p class="jp-line jp">円相</p>
-      <h2 class="serif">Ensō — the circle drawn<br>in a single breath.</h2>
-      <p>In Japanese ink painting, the ensō is drawn in one uninterrupted stroke. It is never retouched, never corrected. Whatever the hand produces in that breath is the work — imperfect, honest, complete.</p>
-      <p>We built the counter around the same idea. There is no printed menu, no photograph of the food beforehand. You take the ten seats we have, on the evening we have them, and the chef decides everything else. Eighteen courses, one after another, until the circle closes.</p>
-      <p>What we ask of you is small: arrive on time, and let the evening move at its own pace.</p>
-    </div>
-    <div class="enso-wrap reveal reveal-2">
-      <svg viewBox="0 0 300 300" aria-hidden="true">
-        <path id="ensoPath" class="enso-stroke" d="M150 42 C204 42 248 86 248 148 C248 202 208 246 152 249 C102 251 62 216 53 166 C47 133 58 102 80 80"/>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section class="omakase pad" id="omakase">
+<section class="omakase pad" id="omakase" aria-labelledby="omakaseHeading">
   <div class="wrap">
-    <div class="head center reveal">
-      <p class="meta">The Omakase</p>
-      <h2 class="serif">Eighteen Courses, Chef's Choice</h2>
-      <p>Sourced predominantly from the Toyosu market, with seasonal additions from California waters. The sequence changes nightly; what follows is a representative taste.</p>
-    </div>
     <div class="course-list reveal reveal-1">
       <button type="button" class="course" data-img="ai-img/c1-hamachi.webp" data-alt="Yellowtail nigiri topped with a dab of yuzu kosho." data-num="01" data-jp="Hamachi" data-en="Yellowtail, Yuzu Kosho" data-note="Amberjack, citrus chile">
         <span class="course-thumb"><img src="ai-img/c1-hamachi.webp" alt="" loading="lazy" width="1100" height="1100"></span>
@@ -464,6 +450,24 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
         <p class="sub">Sake pairing +$145</p>
       </div>
       <a href="#reserve" class="btn btn--outline">Reserve a Seat <span class="a">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="story pad" id="story">
+  <span class="story-kanji jp" aria-hidden="true">円相</span>
+  <div class="wrap story-grid">
+    <div class="story-copy reveal">
+      <p class="jp-line jp">円相</p>
+      <h2 class="serif">Ensō — the circle drawn<br>in a single breath.</h2>
+      <p>In Japanese ink painting, the ensō is drawn in one uninterrupted stroke. It is never retouched, never corrected. Whatever the hand produces in that breath is the work — imperfect, honest, complete.</p>
+      <p>We built the counter around the same idea. There is no printed menu, no photograph of the food beforehand. You take the ten seats we have, on the evening we have them, and the chef decides everything else. Eighteen courses, one after another, until the circle closes.</p>
+      <p>What we ask of you is small: arrive on time, and let the evening move at its own pace.</p>
+    </div>
+    <div class="enso-wrap reveal reveal-2">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <path id="ensoPath" class="enso-stroke" d="M150 42 C204 42 248 86 248 148 C248 202 208 246 152 249 C102 251 62 216 53 166 C47 133 58 102 80 80"/>
+      </svg>
     </div>
   </div>
 </section>
@@ -713,8 +717,8 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       <div class="foot-col">
         <h4>Explore</h4>
         <ul>
-          <li><a href="#story">Story</a></li>
           <li><a href="#omakase">Omakase</a></li>
+          <li><a href="#story">Story</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#chef">Chef</a></li>
         </ul>
@@ -775,6 +779,7 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     var copy = document.getElementById('heroCopy');
     var final = document.getElementById('heroFinal');
     var dip = document.getElementById('heroDip');
+    var intro = document.getElementById('heroOmakase');
     var cue = document.getElementById('scrollCue');
     if(!hero || !film) return;
 
@@ -811,12 +816,13 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       return Math.min(1, Math.max(0, passed / scrollable));
     };
 
-    // The video occupies the first stretch; the dining room lands the last.
-    var FILM_END = 0.78;
+    // Three beats: the film, the dining room, then the menu's opening lines.
+    var FILM_END = 0.58, IMAGE_END = 0.74;
+    var TEXT_START = 0.80, TEXT_END = 0.96;
 
     // Copy holds through the approach, then clears before the doors open.
     var fadeCopy = function(p){
-      var out = Math.min(1, Math.max(0, (p - 0.46) / 0.22));
+      var out = Math.min(1, Math.max(0, (p - 0.34) / 0.16));
       if(copy){
         copy.style.opacity = String(1 - out);
         copy.style.transform = 'translateY(' + (out * -28) + 'px)';
@@ -830,11 +836,20 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     // between them so the two busy scenes never ghost over each other.
     var fadeFinal = function(p){
       if(!final) return;
-      var t = Math.min(1, Math.max(0, (p - FILM_END) / (1 - FILM_END)));
+      var t = Math.min(1, Math.max(0, (p - FILM_END) / (IMAGE_END - FILM_END)));
       var eased = t * t * (3 - 2 * t);
       final.style.opacity = String(eased);
       final.style.transform = 'scale(' + (1.06 - eased * 0.06).toFixed(4) + ')';
       if(dip) dip.style.opacity = String((Math.sin(Math.PI * t) * 0.92).toFixed(4));
+    };
+
+    // The menu's opening lines rise over the dining room once it has settled.
+    var fadeIntro = function(p){
+      if(!intro) return;
+      var t = Math.min(1, Math.max(0, (p - TEXT_START) / (TEXT_END - TEXT_START)));
+      var eased = t * t * (3 - 2 * t);
+      intro.style.opacity = String(eased);
+      intro.style.transform = 'translateY(' + ((1 - eased) * 46).toFixed(2) + 'px)';
     };
 
     var render = function(){
@@ -861,6 +876,7 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       target = progress();
       fadeCopy(target);
       fadeFinal(target);
+      fadeIntro(target);
       if(!ticking){ ticking = true; requestAnimationFrame(render); }
     };
 
