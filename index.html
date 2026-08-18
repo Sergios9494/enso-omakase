@@ -159,7 +159,6 @@ section[id]{scroll-margin-top:5.5rem}
 .head p{color:var(--ink-soft);font-size:var(--s-1);font-weight:400;max-width:44ch}
 .head.center p{margin-inline:auto}
 
-
 /* OMAKASE */
 .omakase{background:var(--char)}
 .course-list{margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--line)}
@@ -209,14 +208,6 @@ body.modal-open{overflow:hidden}
 .price-block .price{font-family:var(--serif);font-size:var(--s-3);color:var(--bone)}
 .price-block .sub{color:var(--ink-soft);font-size:var(--s--1);letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem}
 @media(min-width:640px){.course{grid-template-columns:3rem 1fr auto}}
-
-/* INTERLUDE */
-.interlude{position:relative;isolation:isolate;overflow:hidden;min-height:min(58svh,32rem);display:flex;align-items:center;justify-content:center;padding:clamp(3.5rem,8vw,6rem) var(--gutter)}
-.interlude img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(0.4) saturate(0.7) contrast(1.06)}
-.interlude::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 50%,oklch(0.09 0.006 45 / 0.42),oklch(0.09 0.006 45 / 0.9))}
-.interlude-copy{max-width:36rem;text-align:center}
-.interlude-copy .jp-mark{font-family:var(--jp);color:var(--brass);font-size:var(--s-1);letter-spacing:.2em;margin-bottom:1rem}
-.interlude-copy p.serif{font-size:var(--s-2);color:var(--bone);line-height:1.4;font-style:italic;font-weight:400}
 
 /* GALLERY */
 .gallery{background:var(--char-3);display:flex;flex-direction:column}
@@ -286,7 +277,17 @@ body.modal-open{overflow:hidden}
 .visit-list dt{font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:.2rem}
 .visit-list dd{color:var(--ink-soft);font-size:var(--s-0);line-height:1.5}
 .visit-foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:clamp(1.6rem,3vw,2.2rem);padding-top:1.3rem;border-top:1px solid var(--line)}
-.visit-map{border:1px solid var(--line-2);border-radius:2px;background:var(--char-3);overflow:hidden}
+.visit-map{position:relative;border:1px solid var(--line-2);border-radius:2px;background:var(--char-3);overflow:hidden}
+.visit-map svg{overflow:hidden}
+#mapZoom{transform-origin:200px 120px;transition:transform .45s var(--ease)}
+#mapLabels text,#lblEnso{transition:x .45s var(--ease),y .45s var(--ease),opacity .3s var(--ease)}
+.visit-map figcaption{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.map-cap{flex:1}
+.map-zoom{flex:none;display:flex;gap:.35rem}
+.map-zoom button{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:oklch(0.09 0.006 45 / 0.72);border:1px solid var(--line-2);border-radius:2px;color:var(--bone);font-family:var(--sans);font-size:1.05rem;line-height:1;cursor:pointer;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.map-zoom button:hover:not(:disabled){background:var(--brass);color:var(--char-3);border-color:var(--brass)}
+.map-zoom button:disabled{opacity:.35;cursor:default}
+@media(prefers-reduced-motion:reduce){#mapZoom{transition:none}}
 .visit-map svg{display:block;width:100%;height:auto}
 .visit-map figcaption{padding:.85rem 1rem;border-top:1px solid var(--line);font-size:var(--s--1);color:var(--ink-faint);line-height:1.5}
 .visit-map figcaption strong{display:block;color:var(--bone);font-weight:600;letter-spacing:.02em;margin-bottom:.15rem}
@@ -461,17 +462,10 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 </section>
 
 
-<section class="interlude">
-  <img src="ai-img/counter-still.webp" alt="An empty counter with a lit candle and a cup of tea steaming in the quiet before service.">
-  <div class="interlude-copy reveal">
-    <p class="jp-mark">静寂</p>
-    <p class="serif">The hour before service. The rice rests, the counter is wiped once more, and the room goes quiet.</p>
-  </div>
-</section>
 
 <section class="gallery" id="gallery">
   <div class="g-item g-wide reveal">
-    <img src="ai-img/dining-room.webp" alt="The hinoki counter and stools at Ensō before service, lit by a row of brass pendant lamps.">
+    <img src="ai-img/counter-sakura.webp" alt="The hinoki sushi counter at Ensō before service, set beneath a canopy of cherry blossom.">
     <div class="g-cap">
       <span class="jp">白木</span>
       <span class="en">The Counter, Before Service</span>
@@ -637,40 +631,45 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       <figure class="visit-map reveal reveal-1">
         <svg viewBox="0 0 400 260" role="img" aria-label="Map showing Ensō on Melrose Place between Sweetzer Avenue and Harper Avenue, one block north of Melrose Avenue.">
           <rect width="400" height="260" fill="oklch(0.115 0.007 45)"/>
-          <g stroke="oklch(0.94 0.006 80 / 0.09)" stroke-width="1">
-            <path d="M0 40 H400 M0 210 H400 M90 0 V260 M310 0 V260"/>
+          <g id="mapZoom">
+            <g stroke="oklch(0.94 0.006 80 / 0.09)" stroke-width="1">
+              <path d="M0 40 H400 M0 210 H400 M90 0 V260 M310 0 V260"/>
+            </g>
+            <g stroke="oklch(0.94 0.006 80 / 0.22)" stroke-width="9" stroke-linecap="square">
+              <path d="M0 205 H400"/>
+              <path d="M95 0 V260"/>
+              <path d="M305 0 V260"/>
+            </g>
+            <path d="M0 120 H400" stroke="oklch(0.79 0.09 80 / 0.5)" stroke-width="11" stroke-linecap="square"/>
+            <circle cx="200" cy="120" r="21" fill="none" stroke="oklch(0.79 0.09 80 / 0.35)" stroke-width="1.5"/>
+            <circle cx="200" cy="120" r="7" fill="oklch(0.79 0.09 80)"/>
           </g>
-          <!-- streets -->
-          <g stroke="oklch(0.94 0.006 80 / 0.22)" stroke-width="9" stroke-linecap="square">
-            <path d="M0 205 H400"/>
-            <path d="M95 0 V260"/>
-            <path d="M305 0 V260"/>
+          <!-- Labels sit outside the zoomed group so they keep their size; JS tracks them to their streets. -->
+          <g id="mapLabels" font-family="Inter, system-ui, sans-serif" font-size="11" letter-spacing="1.6" fill="oklch(0.94 0.006 80 / 0.62)">
+            <text id="lblPl" x="12" y="112">MELROSE PL</text>
+            <text id="lblAve" x="12" y="197">MELROSE AVE</text>
+            <text id="lblSweetzer" x="103" y="30">SWEETZER</text>
+            <text id="lblHarper" x="297" y="30" text-anchor="end">HARPER</text>
           </g>
-          <path d="M0 120 H400" stroke="oklch(0.79 0.09 80 / 0.5)" stroke-width="11" stroke-linecap="square"/>
-          <!-- marker -->
-          <circle cx="200" cy="120" r="21" fill="none" stroke="oklch(0.79 0.09 80 / 0.35)" stroke-width="1.5"/>
-          <circle cx="200" cy="120" r="7" fill="oklch(0.79 0.09 80)"/>
-          <!-- labels -->
-          <g font-family="Inter, system-ui, sans-serif" font-size="11" letter-spacing="1.6" fill="oklch(0.94 0.006 80 / 0.62)">
-            <text x="12" y="112" >MELROSE PL</text>
-            <text x="12" y="197">MELROSE AVE</text>
-            <text x="103" y="30" >SWEETZER</text>
-            <text x="313" y="30">HARPER</text>
-          </g>
-          <text x="200" y="152" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="19" letter-spacing="4" fill="oklch(0.97 0.006 85)">ENSŌ</text>
+          <text id="lblEnso" x="200" y="152" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="19" letter-spacing="4" fill="oklch(0.97 0.006 85)">ENSŌ</text>
           <g stroke="oklch(0.94 0.006 80 / 0.5)" fill="oklch(0.94 0.006 80 / 0.5)">
             <path d="M370 232 V212" stroke-width="1.2"/>
             <path d="M370 208 l4 8 h-8 z"/>
             <text x="366" y="248" font-family="Inter, system-ui, sans-serif" font-size="10" stroke="none">N</text>
           </g>
         </svg>
-        <figcaption><strong>Melrose Place</strong>Between Sweetzer &amp; Harper — look for the brass sconce, not a sign.</figcaption>
+        <figcaption>
+          <span class="map-cap"><strong>Melrose Place</strong>Between Sweetzer &amp; Harper — look for the brass sconce, not a sign.</span>
+          <span class="map-zoom">
+            <button type="button" id="mapOut" aria-label="Zoom out" disabled>&minus;</button>
+            <button type="button" id="mapIn" aria-label="Zoom in">+</button>
+          </span>
+        </figcaption>
       </figure>
     </div>
 
     <div class="visit-foot reveal reveal-2">
       <a href="#reserve" class="btn btn--outline">Reserve a Seat <span class="a">→</span></a>
-      <p class="dotline"><span>Closed Sunday &amp; Monday</span><span>No athletic wear</span></p>
     </div>
   </div>
 </section>
@@ -728,7 +727,6 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     </div>
     <div class="foot-bottom">
       <span>© 2026 Ensō. All rights reserved.</span>
-      <span>Reservations required. Ten seats nightly.</span>
     </div>
   </div>
 </footer>
@@ -894,6 +892,55 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     film.src = (small && film.dataset.srcSm) ? film.dataset.srcSm : film.dataset.src;
     film.load();
     if(syncDuration()) enableFilm();
+  })();
+
+  // Map zoom — geometry scales around the marker; labels keep their size and follow their streets.
+  (function(){
+    var g = document.getElementById('mapZoom');
+    var zin = document.getElementById('mapIn');
+    var zout = document.getElementById('mapOut');
+    if(!g || !zin || !zout) return;
+
+    var CX = 200, CY = 120;             // marker, and the zoom origin
+    var LEVELS = [1, 1.3, 1.6];
+    var i = 0;
+    var el = {
+      pl: document.getElementById('lblPl'),
+      ave: document.getElementById('lblAve'),
+      sweetzer: document.getElementById('lblSweetzer'),
+      harper: document.getElementById('lblHarper'),
+      enso: document.getElementById('lblEnso')
+    };
+
+    var place = function(node, attrs, visible){
+      if(!node) return;
+      node.style.opacity = visible ? '' : '0';
+      for(var k in attrs){ node.setAttribute(k, attrs[k].toFixed(1)); }
+    };
+
+    var apply = function(){
+      var z = LEVELS[i];
+      g.style.transform = 'scale(' + z + ')';
+
+      // Where each street sits once the geometry is scaled about the marker.
+      var aveY = CY + (205 - CY) * z;
+      var sweetzerX = CX + (95 - CX) * z;
+      var harperX = CX + (305 - CX) * z;
+
+      // Melrose Pl runs through the zoom origin, so it never moves — only thickens.
+      place(el.pl, { y: CY - (11 * z) / 2 - 5 }, true);
+      place(el.ave, { y: aveY - (9 * z) / 2 - 5 }, aveY < 258);
+      place(el.sweetzer, { x: sweetzerX + 8 }, sweetzerX > -6 && sweetzerX < 330);
+      place(el.harper, { x: harperX - 8 }, harperX < 406 && harperX > 70);
+      place(el.enso, { y: CY + (152 - CY) * z }, true);
+
+      zin.disabled = (i === LEVELS.length - 1);
+      zout.disabled = (i === 0);
+    };
+
+    zin.addEventListener('click', function(){ if(i < LEVELS.length - 1){ i++; apply(); } });
+    zout.addEventListener('click', function(){ if(i > 0){ i--; apply(); } });
+    apply();
   })();
 
   // Dish detail modal
