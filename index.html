@@ -197,6 +197,13 @@ section[id]{scroll-margin-top:5.5rem}
 .modal-desc{color:var(--ink-soft);font-size:var(--s-1);margin-top:1.2rem}
 .modal-note{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:var(--s--1);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
 .modal-body .btn{margin-top:1.8rem;align-self:flex-start}
+.modal-panel.modal-panel--book{display:block;padding:clamp(1.7rem,4vw,2.8rem);overflow-x:hidden}
+.book-head{margin-bottom:1.7rem;padding-right:3rem}
+.book-head h3{font-size:var(--s-2);color:var(--bone);margin:.7rem 0 .5rem}
+.book-head h3:focus,.book-head h3:focus-visible{outline:none}
+.book-sub{color:var(--ink-soft);font-size:var(--s-0)}
+/* The live form is moved in here, so it drops its own card chrome */
+.book-body .reserve-panel{max-width:none;margin:0;padding:0;background:none;border:0;border-radius:0}
 .modal-close{position:absolute;top:.6rem;right:.6rem;z-index:2;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:oklch(0.09 0.006 45 / 0.55);border:1px solid var(--line-2);border-radius:50%;color:var(--bone);font-size:1.3rem;line-height:1;cursor:pointer;transition:background .3s,color .3s}
 .modal-close:hover{background:var(--brass);color:var(--char-3);border-color:var(--brass)}
 body.modal-open{overflow:hidden}
@@ -299,9 +306,9 @@ body.modal-open{overflow:hidden}
 .visit-map figcaption{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
 .map-cap{flex:1}
 .map-zoom{flex:none;display:flex;gap:.35rem}
-.map-zoom button{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:oklch(0.09 0.006 45 / 0.72);border:1px solid var(--line-2);border-radius:2px;color:var(--bone);font-family:var(--sans);font-size:1.05rem;line-height:1;cursor:pointer;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.map-zoom button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:oklch(0.09 0.006 45 / 0.72);border:1px solid var(--line-2);border-radius:2px;color:var(--bone);font-family:var(--sans);font-size:1.05rem;line-height:1;cursor:pointer;transition:background .3s,color .3s,border-color .3s,opacity .3s}
 .map-zoom button:hover:not(:disabled){background:var(--brass);color:var(--char-3);border-color:var(--brass)}
-.map-zoom button:disabled{opacity:.35;cursor:default}
+.map-zoom button:disabled{opacity:.3;cursor:default}
 @media(prefers-reduced-motion:reduce){#mapZoom{transition:none}}
 .visit-map svg{display:block;width:100%;height:auto}
 .visit-map figcaption{padding:.85rem 1rem;border-top:1px solid var(--line);font-size:var(--s--1);color:var(--ink-faint);line-height:1.5}
@@ -682,6 +689,19 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 
 </main>
 
+<div class="modal" id="bookModal" hidden>
+  <div class="modal-backdrop" data-bclose></div>
+  <div class="modal-panel modal-panel--book" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <button type="button" class="modal-close" data-bclose aria-label="Close">&times;</button>
+    <div class="book-head">
+      <p class="meta">Reservations</p>
+      <h3 class="serif" id="bookTitle" tabindex="-1">Reserve Your Seat</h3>
+      <p class="book-sub">Ten seats, two seatings nightly. We confirm every request personally.</p>
+    </div>
+    <div class="book-body" id="bookBody"></div>
+  </div>
+</div>
+
 <div class="modal" id="dishModal" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="dishTitle">
@@ -944,9 +964,79 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       zout.disabled = (i === 0);
     };
 
-    zin.addEventListener('click', function(){ if(i < LEVELS.length - 1){ i++; apply(); } });
-    zout.addEventListener('click', function(){ if(i > 0){ i--; apply(); } });
+    var step = function(dir){
+      var next = i + dir;
+      if(next < 0 || next >= LEVELS.length) return false;
+      i = next; apply(); return true;
+    };
+    zin.addEventListener('click', function(){ step(1); });
+    zout.addEventListener('click', function(){ step(-1); });
+
+    // Wheel zooms the map. At either limit the event is left alone so the page
+    // keeps scrolling and the pointer never gets trapped over the card.
+    var card = document.querySelector('.visit-map');
+    var lastWheel = 0;
+    if(card){
+      card.addEventListener('wheel', function(e){
+        var dir = e.deltaY < 0 ? 1 : -1;
+        var next = i + dir;
+        if(next < 0 || next >= LEVELS.length) return;
+        e.preventDefault();
+        var now = Date.now();
+        if(now - lastWheel < 180) return;
+        lastWheel = now;
+        step(dir);
+      }, { passive:false });
+    }
     apply();
+  })();
+
+  // Booking modal — hosts the real reservation panel, moved in and back out
+  // so there is only ever one form (one set of ids, one submit handler).
+  var openBooking = null;
+  (function(){
+    var modal = document.getElementById('bookModal');
+    var body = document.getElementById('bookBody');
+    var panel = document.querySelector('.reserve-panel');
+    if(!modal || !body || !panel) return;
+
+    var home = panel.parentNode;
+    var dialog = modal.querySelector('.modal-panel');
+    var heading = document.getElementById('bookTitle');
+    var returnTo = null;
+
+    var close = function(){
+      if(modal.hidden) return;
+      home.appendChild(panel);
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if(returnTo){ returnTo.focus({ preventScroll:true }); returnTo = null; }
+    };
+
+    openBooking = function(trigger){
+      returnTo = trigger || null;
+      body.appendChild(panel);
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      var field = document.getElementById('r-date');
+      (field || heading).focus({ preventScroll:true });
+    };
+
+    modal.addEventListener('click', function(e){
+      if(e.target.closest('[data-bclose]')) close();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(modal.hidden) return;
+      if(e.key === 'Escape'){ close(); return; }
+      if(e.key !== 'Tab') return;
+      var f = dialog.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])');
+      f = Array.prototype.filter.call(f, function(n){ return !n.disabled && n.offsetParent !== null; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
   })();
 
   // Dish detail modal
@@ -1012,7 +1102,9 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       if(!closer) return;
       if(closer.hasAttribute('data-reserve')){
         e.preventDefault();
-        goToReserve();
+        var trigger = lastTrigger;
+        close(true);
+        if(openBooking){ openBooking(trigger); } else { goToReserve(); }
       } else {
         close();
       }
