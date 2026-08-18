@@ -215,14 +215,29 @@ body.modal-open{overflow:hidden}
 .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .g-item:hover img{transform:scale(1.045)}
 .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.78),transparent 58%)}
-.g-cap{position:relative;z-index:1;padding:clamp(1.6rem,4vw,3rem) var(--gutter);color:var(--bone)}
-.g-cap .jp{display:block;font-family:var(--jp);color:var(--brass);font-size:var(--s-1);margin-bottom:.35rem}
-.g-cap .en{font-size:var(--s--1);letter-spacing:.14em;text-transform:uppercase;color:oklch(0.94 0.006 80 / 0.75)}
-.g-wide{min-height:min(74svh,42rem)}
-.g-row{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line)}
-.g-row .g-item{min-height:60svh}
-.g-row .g-cap{padding:clamp(1.4rem,3vw,2rem) clamp(1.25rem,2.5vw,2rem)}
-@media(min-width:820px){.g-row{grid-template-columns:repeat(3,1fr)}}
+
+/* Shared story typography */
+.sblock-label{display:flex;align-items:baseline;gap:.65rem;font-size:var(--s--1);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--brass);margin-bottom:1rem}
+.sblock-label .jp{font-family:var(--jp);font-size:var(--s-1);letter-spacing:.08em}
+.sblock h3{font-family:var(--serif);font-weight:500;font-size:var(--s-2);color:var(--bone);line-height:1.14;letter-spacing:-0.005em;margin-bottom:1rem;text-wrap:balance}
+.sblock p{color:oklch(0.94 0.006 80 / 0.84);font-size:var(--s-0);line-height:1.68;max-width:46ch;margin-bottom:.85rem}
+.sblock p:last-child{margin-bottom:0}
+
+/* Wide counter shot: panel overlaps the photograph, photo still reads behind it */
+.g-wide{min-height:min(80svh,46rem);align-items:center}
+.g-wide::after{background:linear-gradient(90deg,oklch(0.09 0.006 45 / 0.88),oklch(0.09 0.006 45 / 0.4) 46%,oklch(0.09 0.006 45 / 0.08) 72%,transparent),linear-gradient(0deg,oklch(0.09 0.006 45 / 0.55),transparent 42%)}
+.g-story{position:relative;z-index:2;margin-inline:var(--gutter);max-width:32rem;padding:clamp(1.5rem,3.2vw,2.5rem);border-radius:2px;background:oklch(0.09 0.006 45 / 0.62);backdrop-filter:blur(16px) saturate(1.05);border:1px solid oklch(0.94 0.006 80 / 0.13);border-left:2px solid var(--brass)}
+
+/* Knife shot: image left, story right */
+.g-split{display:grid;grid-template-columns:1fr;background:var(--char-2)}
+.g-split .g-item{min-height:52svh}
+.g-split .g-item::after{background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.45),transparent 55%)}
+.g-split-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(2.2rem,5vw,4rem) var(--gutter)}
+@media(min-width:860px){
+  .g-split{grid-template-columns:1fr 1fr}
+  .g-split .g-item{min-height:min(72svh,40rem)}
+}
+@media(prefers-reduced-motion:reduce){.g-item:hover img{transform:none}}
 
 /* CHEF */
 .chef{background:var(--char-2)}
@@ -239,7 +254,7 @@ body.modal-open{overflow:hidden}
 
 /* RESERVE */
 .reserve{background:var(--char)}
-.reserve-panel{max-width:44rem;margin-inline:auto;background:var(--char-3);border:1px solid var(--line);border-radius:2px;padding:clamp(1.8rem,5vw,3.2rem)}
+.reserve-panel{scroll-margin-top:clamp(7rem,12vh,9rem);max-width:44rem;margin-inline:auto;background:var(--char-3);border:1px solid var(--line);border-radius:2px;padding:clamp(1.8rem,5vw,3.2rem)}
 .field-row{display:grid;gap:1.1rem;margin-bottom:1.1rem}
 @media(min-width:600px){.field-row.cols-2{grid-template-columns:1fr 1fr}.field-row.cols-3{grid-template-columns:1fr 1fr 1fr}}
 .field{display:flex;flex-direction:column;gap:.5rem}
@@ -466,32 +481,23 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 <section class="gallery" id="gallery">
   <div class="g-item g-wide reveal">
     <img src="ai-img/counter-sakura.webp" alt="The hinoki sushi counter at Ensō before service, set beneath a canopy of cherry blossom.">
-    <div class="g-cap">
-      <span class="jp">白木</span>
-      <span class="en">The Counter, Before Service</span>
+    <div class="g-story sblock">
+      <p class="sblock-label"><span class="jp">白木</span> The Counter, Before Service</p>
+      <h3 class="serif">New wood, left unfinished</h3>
+      <p>The counter is a single length of hinoki. It is planed smooth before each service and washed with water alone — no oil, no lacquer, nothing that would seal the grain and dull its scent.</p>
+      <p>It darkens a little each year from the hands that rest on it. When it darkens too far, we begin again with a new one.</p>
     </div>
   </div>
-  <div class="g-row">
+
+  <div class="g-split">
     <div class="g-item reveal">
       <img src="ai-img/knife-work.webp" alt="A chef's hands drawing a long yanagiba knife through a fillet of fish on a wooden board.">
-      <div class="g-cap">
-        <span class="jp">包丁</span>
-        <span class="en">One Draw of the Blade</span>
-      </div>
     </div>
-    <div class="g-item reveal reveal-1">
-      <img src="ai-img/nigiri-macro.webp" alt="Close-up of a single piece of bluefin tuna nigiri, glossy with tare, resting on hand-formed rice.">
-      <div class="g-cap">
-        <span class="jp">一貫</span>
-        <span class="en">One Piece at a Time</span>
-      </div>
-    </div>
-    <div class="g-item reveal reveal-2">
-      <img src="ai-img/sake-pour.webp" alt="A hand pouring sake from a ceramic flask into a small cup by candlelight at the counter.">
-      <div class="g-cap">
-        <span class="jp">一献</span>
-        <span class="en">Poured Between Courses</span>
-      </div>
+    <div class="g-split-copy sblock reveal reveal-1">
+      <p class="sblock-label"><span class="jp">包丁</span> One Draw of the Blade</p>
+      <h3 class="serif">One draw, never two</h3>
+      <p>The yanagiba is ground on a single side, so it parts the flesh rather than pressing through it. Every slice is one unbroken pull from heel to tip.</p>
+      <p>Stop halfway and the cut face tears; the fish will taste of the hesitation. The blade goes back to the water stones at the end of every night.</p>
     </div>
   </div>
 </section>
@@ -687,7 +693,7 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       <p class="modal-sub" id="dishEn">Yellowtail, Yuzu Kosho</p>
       <p class="modal-desc" id="dishDesc"></p>
       <p class="modal-note" id="dishNote"></p>
-      <a href="#reserve" class="btn btn--solid" data-close>Reserve Your Seat <span class="a">→</span></a>
+      <a href="#reserve" class="btn btn--solid" data-close data-reserve>Reserve Your Seat <span class="a">→</span></a>
     </div>
   </div>
 </div>
@@ -974,11 +980,27 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       elTitle.focus({ preventScroll:true });
     };
 
-    var close = function(){
+    var close = function(keepFocus){
       if(modal.hidden) return;
       modal.hidden = true;
       document.body.classList.remove('modal-open');
-      if(lastTrigger){ lastTrigger.focus({ preventScroll:true }); lastTrigger = null; }
+      if(lastTrigger && !keepFocus){ lastTrigger.focus({ preventScroll:true }); }
+      lastTrigger = null;
+    };
+
+    // Native anchor navigation is computed while the body is still scroll-locked,
+    // which lands the page at the bottom. Close first, then scroll deliberately.
+    var goToReserve = function(){
+      close(true);
+      var panel = document.querySelector('.reserve-panel');
+      var field = document.getElementById('r-date');
+      requestAnimationFrame(function(){
+        // Focus first: moving focus mid-flight cancels an in-progress smooth scroll.
+        if(field){ field.focus({ preventScroll:true }); }
+        if(panel){
+          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
     };
 
     courses.forEach(function(course){
@@ -986,7 +1008,14 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     });
 
     modal.addEventListener('click', function(e){
-      if(e.target.closest('[data-close]')) close();
+      var closer = e.target.closest('[data-close]');
+      if(!closer) return;
+      if(closer.hasAttribute('data-reserve')){
+        e.preventDefault();
+        goToReserve();
+      } else {
+        close();
+      }
     });
 
     document.addEventListener('keydown', function(e){
