@@ -167,7 +167,10 @@ section[id]{scroll-margin-top:5.5rem}
 .hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,oklch(0.09 0.006 45 / 0.92) 0%,oklch(0.09 0.006 45 / 0.5) 34%,oklch(0.09 0.006 45 / 0.12) 60%,oklch(0.09 0.006 45 / 0.42) 100%)}
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(6.5rem,14vh,9rem) var(--gutter) clamp(2.6rem,6vh,4rem);width:100%;will-change:opacity,transform}
-.hero-inner .meta{margin-bottom:1.4rem}
+/* margin-top:auto bottom-anchors the copy when it fits, but collapses to 0 when
+   the copy is taller than the viewport — so overflow spills downward, never up
+   under the fixed nav. justify-content is ignored once an auto main-axis margin exists. */
+.hero-inner .meta{margin-top:auto;margin-bottom:1.4rem}
 .hero-inner h1{font-family:var(--serif);font-weight:500;font-size:var(--s-5);color:var(--bone);line-height:1.03;letter-spacing:-0.01em;max-width:16ch;text-wrap:balance}
 .hero-inner h1 em{font-style:italic;font-weight:400;display:block;color:var(--brass)}
 .hero-inner .lede{max-width:40ch;color:oklch(0.94 0.006 80 / 0.82);font-weight:400;font-size:var(--s-1);line-height:1.55;margin-top:1.6rem}
@@ -189,6 +192,17 @@ section[id]{scroll-margin-top:5.5rem}
   .hero-inner .lede{margin-top:1.05rem;font-size:var(--s-0)}
   .hero-actions{margin:1.5rem 0 1.7rem;gap:.9rem 1.4rem}
   .hero-foot{padding-top:1.2rem}
+}
+/* Short viewports (phones with Safari toolbars showing): the copy nearly fills the
+   screen, so bottom-anchoring parks the eyebrow under the nav. Shrink the block so
+   the auto-margin has room to drop it clear of the header. */
+@media(max-height:760px) and (max-width:700px){
+  .hero-inner{padding-top:max(4.6rem, env(safe-area-inset-top) + 3.8rem);padding-bottom:clamp(2rem,5vh,3rem)}
+  .hero-inner .meta{margin-bottom:.7rem}
+  .hero-inner h1{font-size:clamp(2.4rem,1.8rem + 3.2vw,3.1rem)}
+  .hero-inner .lede{margin-top:.85rem;font-size:var(--s-0)}
+  .hero-actions{margin:1.2rem 0 1.3rem}
+  .hero-foot{padding-top:.95rem}
 }
 @media(prefers-reduced-motion:reduce){
   .hero,.hero.is-film{height:100svh}
