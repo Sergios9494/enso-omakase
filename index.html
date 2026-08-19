@@ -876,6 +876,10 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Always open at the top on reload (don't restore mid-page scroll)
+  if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+
   // Nav scroll state
   var nav = document.getElementById('nav');
   var reserveFab = document.getElementById('reserveFab');
