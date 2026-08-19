@@ -9,8 +9,31 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161310'/%3E%3Cpath d='M50 14 C69 14 85 30 85 50 C85 68 71 84 52 85 C34 86 18 74 15 56 C13 45 16 35 23 27' fill='none' stroke='%23c9a35f' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
+/* Display face — Fraunces, self-hosted variable (opsz + wght + SOFT + WONK).
+   A high-contrast old-style serif with hand-cut warmth: more presence and
+   character than a delicate Didone, without leaving the refined register. */
+@font-face{
+  font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;
+  src:url("fonts/fraunces-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Fraunces";font-style:normal;font-weight:300 700;font-display:swap;
+  src:url("fonts/fraunces-latinext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:"Fraunces";font-style:italic;font-weight:300 700;font-display:swap;
+  src:url("fonts/fraunces-italic-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Fraunces";font-style:italic;font-weight:300 700;font-display:swap;
+  src:url("fonts/fraunces-italic-latinext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
 :root{
   --char:oklch(0.155 0.008 50);
   --char-2:oklch(0.198 0.010 52);
@@ -21,10 +44,11 @@
   --brass:oklch(0.79 0.09 80);
   --brass-2:oklch(0.70 0.10 72);
   --ember:oklch(0.47 0.14 28);
+  --ember-lift:oklch(0.74 0.14 34);
   --bone:oklch(0.97 0.006 85);
   --line:oklch(0.94 0.006 80 / 0.1);
   --line-2:oklch(0.94 0.006 80 / 0.17);
-  --serif:"Cormorant",Georgia,serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --jp:"Noto Serif JP",serif;
   --sans:"Inter",system-ui,sans-serif;
   --s--1:clamp(0.78rem,0.75rem + 0.16vw,0.85rem);
@@ -49,7 +73,7 @@ ul{list-style:none}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 /* Headings focused programmatically to announce a new view — no visible ring. */
 #dishTitle:focus,#dishTitle:focus-visible,#confirmHeading:focus,#confirmHeading:focus-visible{outline:none}
-.serif{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-0.005em}
+.serif{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-0.005em;font-optical-sizing:auto;font-variation-settings:"SOFT" 34,"WONK" 0}
 .serif em{font-style:italic;font-weight:400}
 .jp{font-family:var(--jp)}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
@@ -74,14 +98,16 @@ section[id]{scroll-margin-top:5.5rem}
 .tlink:hover::after{transform:scaleX(1)}
 .tlink .a{transition:transform .35s var(--ease);display:inline-block}
 .tlink:hover .a{transform:translateX(3px)}
+/* Touch devices: give text links a finger-sized hit area. */
+@media(pointer:coarse){.tlink{min-height:44px;padding-block:.7rem}}
 
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+/* REVEAL — hidden state only when JS can bring them back */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:translateY(0)}
 .reveal-1{transition-delay:.08s}
 .reveal-2{transition-delay:.16s}
 .reveal-3{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 
 /* NAV */
 .nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:clamp(1rem,2.2vw,1.5rem) var(--gutter);transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease),backdrop-filter .5s var(--ease)}
@@ -110,10 +136,16 @@ section[id]{scroll-margin-top:5.5rem}
 .drawer a{font-family:var(--serif);font-size:clamp(1.9rem,8vw,2.6rem);color:var(--bone);padding:0.5rem 0;border-bottom:1px solid var(--line)}
 .drawer .btn{margin-top:1.4rem;align-self:flex-start}
 
+/* Floating mobile reserve — the hero CTA scrolls away, so keep booking one tap away below 940px */
+.reserve-fab{position:fixed;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));z-index:95;white-space:nowrap;transform:translate(-50%,calc(100% + 2rem));opacity:0;pointer-events:none;box-shadow:0 12px 34px -10px oklch(0.05 0.006 45 / 0.8);transition:transform .55s var(--ease),opacity .4s var(--ease),background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.reserve-fab.is-visible{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.nav-open .reserve-fab,.reserve-fab[hidden]{opacity:0;pointer-events:none;transform:translate(-50%,calc(100% + 2rem))}
+@media(min-width:940px){.reserve-fab{display:none}}
+
 /* HERO — static by default; JS adds .is-film for the scroll-scrubbed arrival */
 .hero{position:relative;height:100svh;background:var(--char-3)}
 .hero-stage{position:relative;height:100svh;overflow:hidden;display:flex;isolation:isolate}
-.hero.is-film{height:640svh}
+.hero.is-film{height:350svh}
 .hero.is-film .hero-stage{position:sticky;top:0}
 /* Third beat: the ensō story rises over the pinned dining room. */
 .hero-story{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;padding:5.5rem var(--gutter) 2.5rem;opacity:0;pointer-events:none;will-change:opacity,transform;background:radial-gradient(ellipse at center,oklch(0.09 0.006 45 / 0.72),oklch(0.09 0.006 45 / 0.92))}
@@ -146,6 +178,18 @@ section[id]{scroll-margin-top:5.5rem}
 .scrollcue .ln{width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(min-width:700px){.scrollcue{display:flex}}
+/* Narrow phones: the hero copy is tall enough to ride under the fixed nav.
+   Trim its vertical footprint so the meta line clears the bar, and drop the
+   redundant brand sublabel that the hero already states. */
+@media(max-width:560px){
+  .nav .brand small{display:none}
+  .hero-inner{padding-top:clamp(5rem,11vh,6.5rem)}
+  .hero-inner .meta{margin-bottom:.85rem}
+  .hero-inner h1{font-size:clamp(2.9rem,2rem + 4.4vw,3.6rem)}
+  .hero-inner .lede{margin-top:1.05rem;font-size:var(--s-0)}
+  .hero-actions{margin:1.5rem 0 1.7rem;gap:.9rem 1.4rem}
+  .hero-foot{padding-top:1.2rem}
+}
 @media(prefers-reduced-motion:reduce){
   .hero,.hero.is-film{height:100svh}
   .hero.is-film .hero-stage{position:relative}
@@ -202,6 +246,8 @@ section[id]{scroll-margin-top:5.5rem}
 .book-head h3{font-size:var(--s-2);color:var(--bone);margin:.7rem 0 .5rem}
 .book-head h3:focus,.book-head h3:focus-visible{outline:none}
 .book-sub{color:var(--ink-soft);font-size:var(--s-0)}
+.book-facts{margin-top:.85rem;display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem;font-family:var(--sans);font-size:var(--s--1);letter-spacing:.06em;text-transform:uppercase;color:var(--brass)}
+.book-facts span:not(:first-child){padding-left:.85rem;border-left:1px solid var(--line-2)}
 /* The live form is moved in here, so it drops its own card chrome */
 .book-body .reserve-panel{max-width:none;margin:0;padding:0;background:none;border:0;border-radius:0}
 .modal-close{position:absolute;top:.6rem;right:.6rem;z-index:2;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:oklch(0.09 0.006 45 / 0.55);border:1px solid var(--line-2);border-radius:50%;color:var(--bone);font-size:1.3rem;line-height:1;cursor:pointer;transition:background .3s,color .3s}
@@ -233,7 +279,7 @@ body.modal-open{overflow:hidden}
 /* Wide counter shot: panel overlaps the photograph, photo still reads behind it */
 .g-wide{min-height:min(80svh,46rem);align-items:center}
 .g-wide::after{background:linear-gradient(90deg,oklch(0.09 0.006 45 / 0.88),oklch(0.09 0.006 45 / 0.4) 46%,oklch(0.09 0.006 45 / 0.08) 72%,transparent),linear-gradient(0deg,oklch(0.09 0.006 45 / 0.55),transparent 42%)}
-.g-story{position:relative;z-index:2;margin-inline:var(--gutter);max-width:32rem;padding:clamp(1.5rem,3.2vw,2.5rem);border-radius:2px;background:oklch(0.09 0.006 45 / 0.62);backdrop-filter:blur(16px) saturate(1.05);border:1px solid oklch(0.94 0.006 80 / 0.13);border-left:2px solid var(--brass)}
+.g-story{position:relative;z-index:2;margin-inline:var(--gutter);max-width:32rem;padding:clamp(1.5rem,3.2vw,2.5rem);border-radius:2px;background:oklch(0.09 0.006 45 / 0.62);backdrop-filter:blur(16px) saturate(1.05);border:1px solid oklch(0.78 0.07 74 / 0.16);box-shadow:0 0 0 1px oklch(0.09 0.006 45 / 0.3),0 24px 60px -30px oklch(0.05 0.006 45 / 0.7)}
 
 /* Knife shot: image left, story right */
 .g-split{display:grid;grid-template-columns:1fr;background:var(--char-2)}
@@ -276,7 +322,24 @@ body.modal-open{overflow:hidden}
 .seat-toggle label{flex:1;min-width:9rem;text-align:center;border:1px solid var(--line-2);padding:0.85rem 1rem;border-radius:1px;font-size:var(--s--1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
 .seat-toggle input:checked + label{border-color:var(--brass);color:var(--brass);background:oklch(0.79 0.09 80 / 0.08)}
 .seat-toggle input:focus-visible + label{outline:2px solid var(--brass);outline-offset:2px}
-.reserve-note{font-size:var(--s--1);color:var(--ink-faint);margin-top:1.6rem;line-height:1.6}
+.field-error{display:none;font-size:var(--s--1);letter-spacing:.02em;text-transform:none;color:var(--ember-lift);line-height:1.4;margin-top:-.1rem}
+.field.has-error input,.field.has-error select{border-color:var(--ember-lift);background:oklch(0.47 0.14 28 / 0.06)}
+.form-summary{font-size:var(--s--1);line-height:1.5;color:var(--ember-lift);border:1px solid oklch(0.47 0.14 28 / 0.5);background:oklch(0.47 0.14 28 / 0.08);border-radius:2px;padding:.7rem .9rem;margin-bottom:1.1rem}
+.field.has-error .field-error{display:block}
+.field-hint{font-size:var(--s--1);color:var(--ink-soft);line-height:1.5;margin-top:-.1rem}
+.field-hint a{color:var(--brass)}
+.pairing{display:flex;align-items:flex-start;gap:.85rem;border:1px solid var(--line-2);padding:0.95rem 1rem;border-radius:1px;cursor:pointer;transition:border-color .3s,background .3s}
+.pairing:hover{border-color:oklch(0.79 0.09 80 / 0.4)}
+.pairing input{position:absolute;opacity:0;pointer-events:none}
+.pairing-box{flex:none;width:22px;height:22px;margin-top:1px;border:1px solid var(--line-2);border-radius:1px;display:grid;place-items:center;color:var(--brass);transition:border-color .3s,background .3s}
+.pairing-box svg{width:13px;height:13px;opacity:0;transition:opacity .2s}
+.pairing input:checked + .pairing-box{border-color:var(--brass);background:oklch(0.79 0.09 80 / 0.12)}
+.pairing input:checked + .pairing-box svg{opacity:1}
+.pairing input:focus-visible + .pairing-box{outline:2px solid var(--brass);outline-offset:2px}
+.pairing-copy{display:flex;flex-direction:column;gap:.2rem}
+.pairing-title{font-size:var(--s-0);color:var(--ink);font-weight:500}
+.pairing-note{font-size:var(--s--1);color:var(--ink-soft);line-height:1.4}
+.reserve-note{font-size:var(--s--1);color:var(--ink-soft);margin-top:1.6rem;line-height:1.6}
 .reserve-submit{margin-top:1.8rem;width:100%;justify-content:center}
 .reserve-confirm{text-align:center;padding-block:1.5rem}
 .reserve-confirm .mark{width:44px;height:44px;margin:0 auto 1.4rem}
@@ -325,10 +388,10 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 .foot-col ul{display:flex;flex-direction:column;gap:.65rem}
 .foot-col a,.foot-col p{color:var(--ink-soft);font-size:var(--s-0)}
 .foot-col a:hover{color:var(--brass)}
-.social{display:flex;flex-direction:column;gap:.1rem}
-.social a{display:inline-flex;align-items:center;gap:.75rem;min-height:44px;color:var(--ink-soft);transition:color .3s var(--ease)}
+.foot-col ul.social{display:flex;flex-direction:row;gap:.5rem}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink-soft);transition:color .3s var(--ease)}
 .social a:hover{color:var(--brass)}
-.social svg{width:19px;height:19px;flex:none}
+.social svg{width:20px;height:20px;flex:none}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:1.6rem;font-size:var(--s--1);color:var(--ink-faint)}
 @media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr 1fr}}
 </style>
@@ -360,6 +423,8 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
   <a href="#reserve" class="btn btn--solid">Reserve <span class="a">→</span></a>
 </div>
 
+<a href="#reserve" class="btn btn--solid reserve-fab" id="reserveFab" aria-hidden="true" tabindex="-1">Reserve a Seat <span class="a">→</span></a>
+
 <main id="top">
 
 <section class="hero" id="hero">
@@ -382,7 +447,6 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       <div class="hero-foot dotline">
         <span>Tue – Sat, Two Seatings</span>
         <span>8420 Melrose Place</span>
-        <span>$295 Per Guest</span>
       </div>
     </div>
     <div class="hero-story" id="heroStory">
@@ -542,9 +606,10 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     <div class="reserve-panel reveal reveal-1">
       <form id="reserveForm" novalidate>
         <div class="field-row cols-2">
-          <div class="field">
+          <div class="field" id="field-date">
             <label for="r-date">Date</label>
-            <input type="date" id="r-date" name="date" required>
+            <input type="date" id="r-date" name="date" required aria-describedby="r-date-error">
+            <p class="field-error" id="r-date-error" role="alert">We seat Tuesday through Saturday. Please choose a night in that range.</p>
           </div>
           <div class="field">
             <label>Seating</label>
@@ -559,7 +624,7 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
         <div class="field-row cols-2">
           <div class="field">
             <label for="r-party">Party Size</label>
-            <select id="r-party" name="party" required>
+            <select id="r-party" name="party" required aria-describedby="r-party-error">
               <option value="">Select</option>
               <option>1 Guest</option>
               <option>2 Guests</option>
@@ -569,21 +634,27 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
               <option>6 Guests</option>
               <option>7 Guests</option>
               <option>8 Guests</option>
+              <option>9 or more</option>
             </select>
+            <p class="field-error" id="r-party-error" role="alert">Please choose how many guests will join you.</p>
+            <p class="field-hint" id="r-party-hint" hidden>For parties of nine or more, please call us at <a href="tel:+13105550142">(310) 555-0142</a> so we can arrange the room.</p>
           </div>
           <div class="field">
             <label for="r-name">Name</label>
-            <input type="text" id="r-name" name="name" placeholder="Full name" required>
+            <input type="text" id="r-name" name="name" placeholder="Full name" required aria-describedby="r-name-error">
+            <p class="field-error" id="r-name-error" role="alert">Please enter a name for the reservation.</p>
           </div>
         </div>
         <div class="field-row cols-2">
           <div class="field">
             <label for="r-phone">Phone</label>
-            <input type="tel" id="r-phone" name="phone" placeholder="(310) 555-0100" required>
+            <input type="tel" id="r-phone" name="phone" placeholder="(310) 555-0100" required aria-describedby="r-phone-error">
+            <p class="field-error" id="r-phone-error" role="alert">Please add a phone number so we can confirm.</p>
           </div>
           <div class="field">
             <label for="r-email">Email</label>
-            <input type="email" id="r-email" name="email" placeholder="you@email.com" required>
+            <input type="email" id="r-email" name="email" placeholder="you@email.com" required aria-describedby="r-email-error">
+            <p class="field-error" id="r-email-error" role="alert">Please enter an email address we can reach you at.</p>
           </div>
         </div>
         <div class="field-row">
@@ -592,8 +663,19 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
             <textarea id="r-notes" name="notes" placeholder="Let us know anything we should prepare for."></textarea>
           </div>
         </div>
+        <div class="field-row">
+          <label class="pairing" for="r-sake">
+            <input type="checkbox" id="r-sake" name="sake">
+            <span class="pairing-box" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 4.5 9 10 3"/></svg></span>
+            <span class="pairing-copy">
+              <span class="pairing-title">Add the sake pairing</span>
+              <span class="pairing-note">Five pours matched to the courses — +$145 per guest</span>
+            </span>
+          </label>
+        </div>
+        <p class="form-summary" id="formSummary" role="alert" hidden></p>
         <button type="submit" class="btn btn--solid reserve-submit">Request Reservation <span class="a">→</span></button>
-        <p class="reserve-note">Requests are confirmed personally by our reservationist, usually within twenty-four hours, by phone or email.</p>
+        <p class="reserve-note">Nothing is charged to request a table — we confirm every seat personally, usually within twenty-four hours, by phone or email.</p>
       </form>
 
       <div class="reserve-confirm" id="reserveConfirm" hidden>
@@ -604,6 +686,7 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
           <div><dt>Date</dt><dd id="confirmDate">—</dd></div>
           <div><dt>Seating</dt><dd id="confirmSeating">—</dd></div>
           <div><dt>Party</dt><dd id="confirmParty">—</dd></div>
+          <div><dt>Pairing</dt><dd id="confirmSake">—</dd></div>
         </dl>
         <button type="button" class="tlink" id="resetForm">Make Another Request <span class="a">→</span></button>
       </div>
@@ -668,7 +751,7 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
             <text id="lblSweetzer" x="103" y="30">SWEETZER</text>
             <text id="lblHarper" x="297" y="30" text-anchor="end">HARPER</text>
           </g>
-          <text id="lblEnso" x="200" y="152" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="19" letter-spacing="4" fill="oklch(0.97 0.006 85)">ENSŌ</text>
+          <text id="lblEnso" x="200" y="152" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="19" letter-spacing="4" fill="oklch(0.97 0.006 85)">ENSŌ</text>
           <g stroke="oklch(0.94 0.006 80 / 0.5)" fill="oklch(0.94 0.006 80 / 0.5)">
             <path d="M370 232 V212" stroke-width="1.2"/>
             <path d="M370 208 l4 8 h-8 z"/>
@@ -701,6 +784,7 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       <p class="meta">Reservations</p>
       <h3 class="serif" id="bookTitle" tabindex="-1">Reserve Your Seat</h3>
       <p class="book-sub">Ten seats, two seatings nightly. We confirm every request personally.</p>
+      <p class="book-facts"><span>$295 per guest</span><span>Seatings 6:00 &amp; 8:30 PM</span></p>
     </div>
     <div class="book-body" id="bookBody"></div>
   </div>
@@ -757,17 +841,13 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
                 <rect x="3" y="3" width="18" height="18" rx="5.2"/>
                 <circle cx="12" cy="12" r="4"/>
                 <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/>
-              </svg>
-              <span>@enso.la</span>
-            </a>
+              </svg>            </a>
           </li>
           <li>
             <a href="#" rel="noopener" aria-label="Ensō on TikTok">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M16.6 5.82A4.29 4.29 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.82-2.47v-3.1a5.66 5.66 0 1 0 4.91 5.6V9.01a7.35 7.35 0 0 0 4.28 1.38V7.3a4.29 4.29 0 0 1-3.22-1.48z"/>
-              </svg>
-              <span>@enso.la</span>
-            </a>
+              </svg>            </a>
           </li>
         </ul>
       </div>
@@ -784,10 +864,28 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 
   // Nav scroll state
   var nav = document.getElementById('nav');
+  var reserveFab = document.getElementById('reserveFab');
+  var heroSection = document.getElementById('hero');
+  var reserveSection = document.getElementById('reserve');
+  var updateFab = function(){
+    if(!reserveFab) return;
+    var pastHero = heroSection ? (window.scrollY > heroSection.offsetHeight - 90) : window.scrollY > 600;
+    var atReserve = false;
+    if(reserveSection){
+      var r = reserveSection.getBoundingClientRect();
+      atReserve = r.top < window.innerHeight * 0.85 && r.bottom > 0;
+    }
+    var show = pastHero && !atReserve;
+    reserveFab.classList.toggle('is-visible', show);
+    reserveFab.setAttribute('aria-hidden', String(!show));
+    reserveFab.tabIndex = show ? 0 : -1;
+  };
   var onScroll = function(){
     if(window.scrollY > 40){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+    updateFab();
   };
   document.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', updateFab, { passive:true });
   onScroll();
 
   // Mobile drawer
@@ -857,8 +955,11 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
     };
 
     // Three beats: the film, the dining room, then the menu's opening lines.
-    var FILM_END = 0.52, IMAGE_END = 0.66;
-    var TEXT_START = 0.82, TEXT_END = 0.97;
+    // Re-timed for the shortened 350svh film — the film still owns the first
+    // half, but the hold before the ensō story rises is tightened so the
+    // shorter scroll never feels like empty travel.
+    var FILM_END = 0.50, IMAGE_END = 0.64;
+    var TEXT_START = 0.72, TEXT_END = 0.95;
 
     // Copy holds through the approach, then clears before the doors open.
     var fadeCopy = function(p){
@@ -1163,24 +1264,106 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
 
   // Ensō draw-on-scroll
 
-  // Reservation date minimum = today
+  // Reservation form — inline validation, no native bubbles (form is novalidate).
+  var form = document.getElementById('reserveForm');
+  var confirm = document.getElementById('reserveConfirm');
   var dateInput = document.getElementById('r-date');
+
+  // Date minimum = today
   if(dateInput){
     var today = new Date();
     var iso = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
     dateInput.min = iso;
   }
 
-  // Reservation mock submit
-  var form = document.getElementById('reserveForm');
-  var confirm = document.getElementById('reserveConfirm');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var PHONE_OK = /^[+()\-.\s\d]+$/; // only phone-legal characters
+  var fields = form ? ['r-date','r-party','r-name','r-phone','r-email'].map(function(id){ return document.getElementById(id); }) : [];
+
+  function fieldOf(input){ return input.closest('.field'); }
+  function errOf(input){ return document.getElementById(input.id + '-error'); }
+  var summary = document.getElementById('formSummary');
+  function countInvalid(){ var n = 0; fields.forEach(function(input){ if(input && validate(input)) n++; }); return n; }
+  function showSummary(n){
+    if(!summary) return;
+    if(n > 0){ summary.textContent = 'Please complete ' + n + (n === 1 ? ' field' : ' fields') + ' above so we can hold your seat.'; summary.hidden = false; }
+    else { summary.hidden = true; }
+  }
+
+  // Returns '' when valid, or the message to show.
+  function validate(input){
+    var v = (input.value || '').trim();
+    if(input === dateInput){
+      if(!v) return 'Please choose a date for your visit.';
+      var day = new Date(v + 'T00:00:00').getDay(); // 0 Sun … 6 Sat
+      if(day < 2 || day > 6) return 'We seat Tuesday through Saturday. Please choose a night in that range.';
+      if(input.min && v < input.min) return 'Please choose a date that hasn\u2019t already passed.';
+      return '';
+    }
+    if(input.id === 'r-party') return v ? '' : 'Please choose how many guests will join you.';
+    if(input.id === 'r-name')  return v ? '' : 'Please enter a name for the reservation.';
+    if(input.id === 'r-phone'){
+      if(!v) return 'Please add a phone number so we can confirm.';
+      var digits = v.replace(/\D/g, '');
+      if(!PHONE_OK.test(v) || digits.length < 7 || digits.length > 15) return 'Please enter a reachable phone number, including the area code.';
+      return '';
+    }
+    if(input.id === 'r-email'){
+      if(!v) return 'Please enter an email address we can reach you at.';
+      if(!EMAIL_RE.test(v)) return 'That email address looks incomplete — please check it.';
+      return '';
+    }
+    return '';
+  }
+
+  function applyState(input, msg){
+    var f = fieldOf(input), e = errOf(input);
+    if(msg){
+      if(e) e.textContent = msg;
+      if(f) f.classList.add('has-error');
+      input.setAttribute('aria-invalid','true');
+      return false;
+    }
+    if(f) f.classList.remove('has-error');
+    input.setAttribute('aria-invalid','false');
+    return true;
+  }
+
+  fields.forEach(function(input){
+    if(!input) return;
+    var ev = (input.tagName === 'SELECT' || input.type === 'date') ? 'change' : 'input';
+    // Clear the error live once the field is marked and the user starts fixing it.
+    input.addEventListener(ev, function(){
+      if(fieldOf(input).classList.contains('has-error')) applyState(input, validate(input));
+      if(summary && !summary.hidden) showSummary(countInvalid());
+    });
+    // On blur, surface format problems early — but don't nag empty fields before submit.
+    input.addEventListener('blur', function(){
+      if((input.value || '').trim()) applyState(input, validate(input));
+      if(summary && !summary.hidden) showSummary(countInvalid());
+    });
+  });
+
+  // Parties of nine or more can't be seated at the ten-seat counter as one group — surface the phone inline.
+  var partyInput = document.getElementById('r-party');
+  var partyHint = document.getElementById('r-party-hint');
+  if(partyInput && partyHint){
+    partyInput.addEventListener('change', function(){
+      partyHint.hidden = partyInput.value !== '9 or more';
+    });
+  }
+
   if(form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      if(!form.checkValidity()){
-        form.reportValidity();
-        return;
-      }
+      var firstInvalid = null, invalidCount = 0;
+      fields.forEach(function(input){
+        if(!input) return;
+        if(!applyState(input, validate(input))){ invalidCount++; if(!firstInvalid) firstInvalid = input; }
+      });
+      if(firstInvalid){ showSummary(invalidCount); firstInvalid.focus(); return; }
+      showSummary(0);
+
       var data = new FormData(form);
       var name = (data.get('name') || '').toString().trim().split(' ')[0] || 'Guest';
       var dateVal = data.get('date');
@@ -1190,11 +1373,11 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
       document.getElementById('confirmDate').textContent = dateFormatted;
       document.getElementById('confirmSeating').textContent = data.get('seating') || '—';
       document.getElementById('confirmParty').textContent = data.get('party') || '—';
+      document.getElementById('confirmSake').textContent = data.get('sake') ? 'Sake pairing · +$145 per guest' : 'None';
 
       form.hidden = true;
       confirm.hidden = false;
-      var heading = document.getElementById('confirmHeading');
-      heading.focus({ preventScroll:true });
+      document.getElementById('confirmHeading').focus({ preventScroll:true });
     });
   }
 
@@ -1202,9 +1385,12 @@ footer{background:var(--char-3);padding-block:clamp(3rem,7vw,5rem) 2rem;border-t
   if(resetBtn){
     resetBtn.addEventListener('click', function(){
       form.reset();
+      fields.forEach(function(input){ if(input) applyState(input, ''); });
+      if(partyHint) partyHint.hidden = true;
+      if(summary) summary.hidden = true;
       form.hidden = false;
       confirm.hidden = true;
-      form.querySelector('#r-date').focus({ preventScroll:true });
+      dateInput.focus({ preventScroll:true });
     });
   }
 })();

@@ -1,0 +1,4 @@
+# Internal tooling / local artifacts
+.impeccable/
+.claude/
+__pycache__/
